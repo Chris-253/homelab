@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdGuard Home DNS | Christopher Shoemaker Homelab</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb"><a href="../../index.html">&larr; Back to Portfolio</a> / services / adguard-dns</div>
+    <header>
+      <div>
+        <h1>AdGuard Home DNS &amp; Split-Horizon Filtering</h1>
+        <p class="subtitle">Network-wide DNS sinkholing, encrypted upstream resolvers, and query auditing</p>
+      </div>
+      <nav class="nav-links" aria-label="Service Navigation">
+        <a href="../tailscale-nginx/">&larr; Tailscale &amp; Nginx</a>
+        <a href="../portainer-vaultwarden/">Next: Portainer &amp; Vaultwarden &rarr;</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>1. DNS Security Functions</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Sinkholing &amp; Query Auditing <span class="status-pill">FILTERING</span></h3>
+          <ul>
+            <li>Blocks known malware, phishing, telemetry, and tracker domains at the DNS layer.</li>
+            <li>Provides per-client query logging for anomaly visibility across lab nodes.</li>
+            <li>Forwards allowed queries over encrypted upstream DNS (DoH / DoT).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Split-Horizon Internal Resolution <span class="status-pill">ACTIVE</span></h3>
+          <ul>
+            <li>Serves internal DNS rewrites for <code>*.home.arpa</code> services.</li>
+            <li>Integrated with Tailscale MagicDNS Global Nameservers.</li>
+            <li>Ensures consistent internal hostname resolution both on-LAN and remotely over Tailscale.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Verification Commands</h2>
+      <pre><code># Verify local AdGuard Home DNS resolution
+dig @127.0.0.1 google.com +short
+
+# Verify internal split-horizon rewrite resolution
+dig @127.0.0.1 proxmox.home.arpa +short</code></pre>
+    </section>
+
+    <section>
+      <h2>3. Operational SOP: Split-Horizon DNS Over Tailscale</h2>
+      <div class="card">
+        <h3>SOP-02: Resolving Internal Hostnames for Remote Tailnet Clients</h3>
+        <p><strong>Issue:</strong> Remote Tailscale clients failed to resolve internal <code>*.home.arpa</code> service hostnames.</p>
+        <ol>
+          <li>Confirm AdGuard Home is listening on the node's Tailscale interface IP.</li>
+          <li>Configure Tailscale MagicDNS Global Nameservers to point to the AdGuard Home tailnet IP.</li>
+          <li>Define conditional DNS rewrites in AdGuard Home pointing internal hostnames to the Nginx Proxy Manager IP.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>
+      <span>Service Module: AdGuard Home DNS</span>
+      <a href="../../index.html">Return to Main Portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>

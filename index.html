@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christopher Shoemaker | Infrastructure &amp; Security Lab Portfolio</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Christopher Shoemaker — Infrastructure &amp; Security Lab</h1>
+        <p class="subtitle">Self-Hosted Proxmox Virtualization, Zero-Trust Remote Access &amp; Endpoint Hardening Documentation</p>
+        <div class="badges">
+          <span class="badge">Proxmox VE</span>
+          <span class="badge">Tailscale Zero-Trust</span>
+          <span class="badge">AdGuard DNS</span>
+          <span class="badge">Nginx Reverse Proxy</span>
+          <span class="badge">Linux Hardening</span>
+          <span class="badge">Kismet BLE/Wi-Fi</span>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#services">Service Docs</a>
+        <a href="#controls">Security Controls</a>
+        <a href="#runbooks">SOPs &amp; Fixes</a>
+      </nav>
+    </header>
+
+    <section id="overview">
+      <h2>1. Lab Purpose &amp; Design Principles</h2>
+      <p>
+        This environment serves as a hands-on testbed for practicing systems administration, network segmentation, zero-trust remote access, and endpoint integrity verification without exposing administrative interfaces to the public internet. All services are documented with repeatable Standard Operating Procedures (SOPs) and asset inventories.
+      </p>
+    </section>
+
+    <section id="architecture">
+      <h2>2. Network &amp; Virtualization Topology</h2>
+      <div class="diagram-box">
+        <svg viewBox="0 0 880 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Homelab Network Architecture Diagram">
+          <rect width="880" height="300" fill="#161b22" rx="8"/>
+          <!-- Upstream -->
+          <rect x="25" y="110" width="145" height="75" rx="8" fill="#1f2630" stroke="#30363d" stroke-width="1.5"/>
+          <text x="97" y="142" fill="#e6edf3" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">ISP Gateway /</text>
+          <text x="97" y="162" fill="#8b949e" font-family="monospace" font-size="11" text-anchor="middle">Wireless Repeater</text>
+
+          <!-- Switch -->
+          <line x1="170" y1="147" x2="225" y2="147" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="225" y="110" width="150" height="75" rx="8" fill="#1f2630" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="300" y="142" fill="#38bdf8" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Local Lab Switch</text>
+          <text x="300" y="162" fill="#8b949e" font-family="monospace" font-size="11" text-anchor="middle">Segmented Wired LAN</text>
+
+          <!-- Proxmox Host -->
+          <line x1="375" y1="147" x2="435" y2="147" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="435" y="25" width="420" height="250" rx="10" fill="#0d1117" stroke="#3fb950" stroke-width="1.5"/>
+          <text x="645" y="52" fill="#3fb950" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Proxmox VE Hypervisor — Lenovo ThinkCentre M920x (i7-8700T / 16GB)</text>
+
+          <!-- Guest 1 -->
+          <rect x="455" y="72" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
+          <text x="545" y="96" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Network &amp; DNS Node</text>
+          <text x="545" y="116" fill="#79c0ff" font-family="monospace" font-size="11" text-anchor="middle">AdGuard Home DNS</text>
+          <text x="545" y="135" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Sinkhole + Upstream TLS</text>
+
+          <!-- Guest 2 -->
+          <rect x="655" y="72" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
+          <text x="745" y="96" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Access &amp; Proxy Node</text>
+          <text x="745" y="116" fill="#79c0ff" font-family="monospace" font-size="11" text-anchor="middle">Tailscale + Nginx Proxy</text>
+          <text x="745" y="135" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Zero-WAN-Port Mesh</text>
+
+          <!-- Guest 3 -->
+          <rect x="455" y="172" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
+          <text x="545" y="196" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Docker App Host</text>
+          <text x="545" y="216" fill="#79c0ff" font-family="monospace" font-size="11" text-anchor="middle">Portainer + Vaultwarden</text>
+          <text x="545" y="235" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Isolated Container Stack</text>
+
+          <!-- Guest 4 -->
+          <rect x="655" y="172" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
+          <text x="745" y="196" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Security Audit VM</text>
+          <text x="745" y="216" fill="#79c0ff" font-family="monospace" font-size="11" text-anchor="middle">Kali Linux + Kismet</text>
+          <text x="745" y="235" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Passive RF / BLE Recon</text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2>3. Service Documentation &amp; Runbook Modules</h2>
+      <p>Select any service module below to view its architecture notes, configuration baseline, verification commands, and operational SOPs.</p>
+      <div class="grid-3">
+        <a class="card card-link" href="services/proxmox/">
+          <h3>Proxmox VE <span class="status-pill">HYPERVISOR</span></h3>
+          <p>Lenovo ThinkCentre M920x Type-1 hypervisor, virtual bridges, LVM thin-pool management, and VM/LXC isolation.</p>
+        </a>
+        <a class="card card-link" href="services/tailscale-nginx/">
+          <h3>Tailscale &amp; Nginx <span class="status-pill">ZERO-TRUST</span></h3>
+          <p>WireGuard overlay mesh VPN, zero open WAN ports, and internal TLS termination via Nginx Proxy Manager.</p>
+        </a>
+        <a class="card card-link" href="services/adguard-dns/">
+          <h3>AdGuard Home DNS <span class="status-pill">FILTERING</span></h3>
+          <p>Network-wide DNS sinkholing, encrypted upstream DoH/DoT resolvers, and split-horizon Tailscale MagicDNS.</p>
+        </a>
+        <a class="card card-link" href="services/portainer-vaultwarden/">
+          <h3>Portainer &amp; Vaultwarden <span class="status-pill">CONTAINERS</span></h3>
+          <p>Docker Engine lifecycle management, isolated container bridge networks, and self-hosted encrypted credential vault.</p>
+        </a>
+        <a class="card card-link" href="services/endpoint-hardening/">
+          <h3>Endpoint Hardening <span class="status-pill">VERIFIED</span></h3>
+          <p>Immutable Linux workstation (Bazzite / Fedora Atomic) with Secure Boot MOK, TPM 2.0, AMD-Vi IOMMU, and kernel lockdown.</p>
+        </a>
+        <a class="card card-link" href="services/kismet-wireless/">
+          <h3>Kali &amp; Kismet RF <span class="status-pill">AUDITED</span></h3>
+          <p>Passive 802.11 Wi-Fi and Bluetooth Low Energy (BLE) reconnaissance, beacon baselining, and emitter auditing.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="inventory">
+      <h2>4. Asset &amp; Service Inventory</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Component / Service</th>
+            <th>Platform</th>
+            <th>Security &amp; Operational Function</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><a href="services/proxmox/">Lenovo ThinkCentre M920x</a></strong></td>
+            <td>Intel i7-8700T, 16GB RAM, Proxmox VE</td>
+            <td>Bare-metal Type-1 hypervisor isolating lab workloads via virtual bridges</td>
+          </tr>
+          <tr>
+            <td><strong><a href="services/tailscale-nginx/">Tailscale Mesh VPN</a></strong></td>
+            <td>WireGuard-based Overlay</td>
+            <td>Zero-trust remote administration with zero open inbound WAN firewall ports</td>
+          </tr>
+          <tr>
+            <td><strong><a href="services/adguard-dns/">AdGuard Home</a></strong></td>
+            <td>Linux Container / Docker</td>
+            <td>Network-wide DNS sinkholing, malware/tracker domain blocking, query auditing</td>
+          </tr>
+          <tr>
+            <td><strong><a href="services/tailscale-nginx/">Nginx Proxy Manager</a></strong></td>
+            <td>Docker Container</td>
+            <td>Centralized reverse proxy enforcing HTTPS/TLS termination on internal services</td>
+          </tr>
+          <tr>
+            <td><strong><a href="services/portainer-vaultwarden/">Portainer &amp; Vaultwarden</a></strong></td>
+            <td>Docker Engine</td>
+            <td>Container lifecycle management and self-hosted encrypted credential vault</td>
+          </tr>
+          <tr>
+            <td><strong><a href="services/endpoint-hardening/">Bazzite / Fedora Atomic</a></strong></td>
+            <td>Workstation Endpoint (Ryzen 7 5800X3D)</td>
+            <td>Immutable OS enforcing Secure Boot, TPM 2.0, IOMMU, and kernel lockdown</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="controls">
+      <h2>5. Implemented Security &amp; Hardening Controls</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Zero-Trust Perimeter <span class="status-pill">ACTIVE</span></h3>
+          <ul>
+            <li>No port forwarding (80/443/22/8006) exposed on the residential WAN edge.</li>
+            <li>Remote management restricted exclusively to authenticated Tailscale tailnet nodes.</li>
+            <li>Internal web UIs routed behind Nginx Proxy Manager with TLS certificates.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Identity &amp; Credential Hygiene <span class="status-pill">ENFORCED</span></h3>
+          <ul>
+            <li>Mandatory <strong>60-day credential rotation</strong> across hypervisor, SSH, and service admin accounts.</li>
+            <li>SSH key-based authentication enforced with password login disabled on Linux guests.</li>
+            <li>Least-privilege service separation across distinct VMs and Docker networks.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Linux Endpoint Integrity <span class="status-pill">VERIFIED</span></h3>
+          <ul>
+            <li>Configured UEFI Secure Boot with custom enrolled MOK keys and active TPM 2.0 attestation.</li>
+            <li>Enabled hardware DMA protection via AMD-Vi / <code>iommu.passthrough=0</code>.</li>
+            <li>Applied <code>lockdown=integrity</code> and disabled <code>kexec</code> via <code>rpm-ostree kargs</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Wireless &amp; RF Visibility <span class="status-pill">AUDITED</span></h3>
+          <ul>
+            <li>Deployed Kismet on Kali Linux for passive 802.11 Wi-Fi and Bluetooth Low Energy (BLE) monitoring.</li>
+            <li>Baselined local wireless beacons, client probe behavior, and unauthorized nearby emitters.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="runbooks">
+      <h2>6. Operational SOPs &amp; Troubleshooting Log</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>SOP-01: Reverse Proxy Port Contention</h3>
+          <p><strong>Issue:</strong> Nginx Proxy Manager returned <code>502 Bad Gateway</code> when forwarding internal host services.</p>
+          <p><strong>Resolution:</strong> Audited listening sockets with <code>ss -tulpn</code>, isolated Docker bridge subnets from host loopback bindings, and updated upstream proxy targets to container bridge IPs.</p>
+        </div>
+        <div class="card">
+          <h3>SOP-02: Split-Horizon DNS Resolution</h3>
+          <p><strong>Issue:</strong> Remote Tailscale clients failed to resolve internal <code>*.home.arpa</code> service hostnames.</p>
+          <p><strong>Resolution:</strong> Configured Tailscale MagicDNS Global Nameservers to point to the AdGuard Home tailnet IP with conditional DNS rewrites for internal reverse-proxy hosts.</p>
+        </div>
+        <div class="card">
+          <h3>SOP-03: LVM Thin-Pool &amp; Log Exhaustion</h3>
+          <p><strong>Issue:</strong> Guest VM entered read-only state after database write-ahead logs filled allocated virtual disk space.</p>
+          <p><strong>Resolution:</strong> Resized Proxmox virtual disk, extended guest LVM logical volume and ext4 filesystem online (<code>lvextend -r</code>), and implemented log rotation caps.</p>
+        </div>
+        <div class="card">
+          <h3>SOP-04: Endpoint Kernel Integrity Hardening</h3>
+          <p><strong>Issue:</strong> Immutable Linux workstation failed kernel integrity and DMA isolation baseline checks.</p>
+          <p><strong>Resolution:</strong> Enabled IOMMU in UEFI firmware, enrolled signing certificates via <code>mokutil</code>, and appended <code>lockdown=integrity</code> and <code>sysctl.kernel.kexec_load_disabled=1</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2>7. Live Environment Verification</h2>
+      <p>Redacted operational views from the Proxmox node, AdGuard Home DNS dashboard, and Portainer container stack (<code>images/proxmox.png</code>, <code>images/adguard.png</code>, <code>images/portainer.png</code>).</p>
+      <div class="screenshot-grid">
+        <figure class="shot">
+          <!-- Swap div with: <img src="images/proxmox.png" alt="Proxmox VE Node Summary" /> -->
+          <div class="shot-placeholder">Drop images/proxmox.png here<br>(Proxmox Node &amp; VM Summary)</div>
+          <figcaption>Proxmox VE hypervisor summary showing CPU/RAM allocation and isolated Linux VMs.</figcaption>
+        </figure>
+        <figure class="shot">
+          <!-- Swap div with: <img src="images/adguard.png" alt="AdGuard Home DNS Dashboard" /> -->
+          <div class="shot-placeholder">Drop images/adguard.png here<br>(AdGuard Home DNS Filtering)</div>
+          <figcaption>AdGuard Home DNS sinkhole query logs, blocked domains, and upstream DNS metrics.</figcaption>
+        </figure>
+        <figure class="shot">
+          <!-- Swap div with: <img src="images/portainer.png" alt="Portainer Container Stack" /> -->
+          <div class="shot-placeholder">Drop images/portainer.png here<br>(Portainer &amp; Nginx Proxy Stack)</div>
+          <figcaption>Portainer container orchestration view showing healthy reverse proxy and core services.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer>
+      <span>Christopher Shoemaker — Boise / Middleton, ID</span>
+      <span>B.S. Computer Science (Cybersecurity) • Boise State University</span>
+    </footer>
+  </div>
+</body>
+</html>

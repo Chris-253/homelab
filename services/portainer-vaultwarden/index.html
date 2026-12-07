@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portainer &amp; Vaultwarden | Christopher Shoemaker Homelab</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb"><a href="../../index.html">&larr; Back to Portfolio</a> / services / portainer-vaultwarden</div>
+    <header>
+      <div>
+        <h1>Portainer &amp; Vaultwarden Container Stack</h1>
+        <p class="subtitle">Docker Engine lifecycle management and self-hosted encrypted credential vault</p>
+      </div>
+      <nav class="nav-links" aria-label="Service Navigation">
+        <a href="../adguard-dns/">&larr; AdGuard DNS</a>
+        <a href="../endpoint-hardening/">Next: Endpoint Hardening &rarr;</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>1. Containerized Services</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Portainer CE <span class="status-pill">ORCHESTRATION</span></h3>
+          <ul>
+            <li>Centralized web UI for inspecting Docker containers, volumes, and bridge networks.</li>
+            <li>Enforces isolated Docker user-defined bridges for service segmentation.</li>
+            <li>Monitors container health states and restart policies.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Vaultwarden <span class="status-pill">ENCRYPTED</span></h3>
+          <ul>
+            <li>Self-hosted Bitwarden-compatible password manager for lab and admin credentials.</li>
+            <li>Served exclusively over HTTPS behind Nginx Proxy Manager (required for WebCrypto).</li>
+            <li>Supports the mandatory 60-day administrative credential rotation policy.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Verification Commands</h2>
+      <pre><code># Verify healthy container status and port mappings
+docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+
+# Inspect isolated Docker bridge networks
+docker network ls</code></pre>
+    </section>
+
+    <section>
+      <h2>3. Operational SOP: Credential &amp; Backup Hygiene</h2>
+      <div class="card">
+        <h3>SOP: Container Updates &amp; Vault Data Protection</h3>
+        <ol>
+          <li>Back up persistent Docker volumes (especially Vaultwarden's SQLite database and RSA keys) prior to image updates.</li>
+          <li>Pull updated images and recreate containers cleanly via Portainer stacks or Compose.</li>
+          <li>Verify TLS termination through Nginx Proxy Manager and confirm WebCrypto vault unlock over Tailscale.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>
+      <span>Service Module: Portainer &amp; Vaultwarden</span>
+      <a href="../../index.html">Return to Main Portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>

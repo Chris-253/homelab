@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailscale &amp; Nginx Proxy Manager | Christopher Shoemaker Homelab</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb"><a href="../../index.html">&larr; Back to Portfolio</a> / services / tailscale-nginx</div>
+    <header>
+      <div>
+        <h1>Tailscale Zero-Trust &amp; Nginx Proxy Manager</h1>
+        <p class="subtitle">Zero-WAN-port WireGuard overlay mesh paired with internal TLS reverse proxying</p>
+      </div>
+      <nav class="nav-links" aria-label="Service Navigation">
+        <a href="../proxmox/">&larr; Proxmox</a>
+        <a href="../adguard-dns/">Next: AdGuard DNS &rarr;</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>1. Zero-Trust Perimeter Design</h2>
+      <p>
+        Rather than exposing ports <code>80</code>, <code>443</code>, <code>22</code>, or <code>8006</code> on the residential WAN router, all remote administration and internal service access is brokered through an authenticated <strong>Tailscale</strong> WireGuard mesh. <strong>Nginx Proxy Manager</strong> provides centralized TLS termination and clean internal hostnames.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Tailscale Overlay Mesh <span class="status-pill">ACTIVE</span></h3>
+          <ul>
+            <li>Encrypted peer-to-peer WireGuard tunnels between authorized devices.</li>
+            <li>Zero inbound firewall port forwards on the ISP gateway.</li>
+            <li>MagicDNS Global Nameservers pointed to AdGuard Home tailnet IP.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Nginx Proxy Manager <span class="status-pill">TLS</span></h3>
+          <ul>
+            <li>Terminates HTTPS/TLS for internal management UIs.</li>
+            <li>Routes traffic by internal hostname (<code>*.home.arpa</code>) to container/VM backends.</li>
+            <li>Eliminates raw IP:Port memorization and unencrypted HTTP admin sessions.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Verification Commands</h2>
+      <pre><code># Verify Tailscale mesh peers and relay/direct status
+tailscale status
+
+# Inspect listening sockets to prevent port contention
+ss -tulpn | grep -E ':(80|443|81)\b'</code></pre>
+    </section>
+
+    <section>
+      <h2>3. Operational SOP: Reverse Proxy Port Contention</h2>
+      <div class="card">
+        <h3>SOP-01: Resolving 502 Bad Gateway on Internal Upstreams</h3>
+        <p><strong>Issue:</strong> Nginx Proxy Manager returned <code>502 Bad Gateway</code> when forwarding internal host services.</p>
+        <ol>
+          <li>Audit host and container listening sockets with <code>ss -tulpn</code>.</li>
+          <li>Verify target service is not bound exclusively to <code>127.0.0.1</code> inside another network namespace.</li>
+          <li>Isolate Docker bridge subnets and update upstream proxy targets to reachable container bridge or VM LAN IPs.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>
+      <span>Service Module: Tailscale &amp; Nginx Proxy Manager</span>
+      <a href="../../index.html">Return to Main Portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>

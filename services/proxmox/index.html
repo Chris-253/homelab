@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proxmox VE Hypervisor | Christopher Shoemaker Homelab</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb"><a href="../../index.html">&larr; Back to Portfolio</a> / services / proxmox</div>
+    <header>
+      <div>
+        <h1>Proxmox VE Hypervisor &amp; Workload Isolation</h1>
+        <p class="subtitle">Bare-metal Type-1 hypervisor on Lenovo ThinkCentre M920x (Intel i7-8700T / 16GB RAM)</p>
+      </div>
+      <nav class="nav-links" aria-label="Service Navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../tailscale-nginx/">Next: Tailscale &amp; Nginx &rarr;</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>1. Architecture &amp; Role</h2>
+      <p>
+        Proxmox VE serves as the bare-metal virtualization layer for the lab, isolating network infrastructure, containerized applications, and security auditing tools into separate Linux VMs and LXC containers connected via virtual bridges (<code>vmbr0</code>).
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Hardware Baseline <span class="status-pill">ONLINE</span></h3>
+          <ul>
+            <li><strong>Host:</strong> Lenovo ThinkCentre M920x</li>
+            <li><strong>CPU:</strong> Intel Core i7-8700T (6C / 12T)</li>
+            <li><strong>Memory:</strong> 16GB DDR4</li>
+            <li><strong>Hypervisor:</strong> Proxmox VE (KVM + LXC)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Isolation &amp; Access Controls <span class="status-pill">ENFORCED</span></h3>
+          <ul>
+            <li>Web UI (<code>:8006</code>) and SSH (<code>:22</code>) inaccessible from public WAN.</li>
+            <li>SSH key-based authentication enforced; password login disabled.</li>
+            <li>60-day credential rotation policy on hypervisor root/admin accounts.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Verification &amp; Health Checks</h2>
+      <pre><code># List running QEMU/KVM virtual machines and LXC containers
+qm list &amp;&amp; pct list
+
+# Check LVM thin-pool utilization
+lvs -a -o +seg_monitor
+
+# Verify virtual bridge and interface bindings
+ip -br addr show vmbr0</code></pre>
+    </section>
+
+    <section>
+      <h2>3. Operational SOP: LVM Thin-Pool &amp; Disk Expansion</h2>
+      <div class="card">
+        <h3>SOP-03: Resolving Guest Read-Only Filesystem State</h3>
+        <p><strong>Trigger:</strong> Guest VM enters read-only state after database write-ahead logs exhaust allocated virtual disk space.</p>
+        <ol>
+          <li>Inspect Proxmox thin-pool and guest disk usage via <code>lvs</code> and <code>df -h</code> inside the guest.</li>
+          <li>Rotate or archive oversized logs under <code>/var/log</code> and enforce <code>logrotate</code> caps.</li>
+          <li>Resize the virtual disk in Proxmox (<code>qm resize &lt;vmid&gt; scsi0 +10G</code>).</li>
+          <li>Extend the guest LVM logical volume and ext4 filesystem online: <code>lvextend -r -l +100%FREE /dev/mapper/&lt;vg-lv&gt;</code>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>
+      <span>Service Module: Proxmox VE</span>
+      <a href="../../index.html">Return to Main Portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>

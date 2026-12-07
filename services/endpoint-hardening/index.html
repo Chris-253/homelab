@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux Endpoint Hardening | Christopher Shoemaker Homelab</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb"><a href="../../index.html">&larr; Back to Portfolio</a> / services / endpoint-hardening</div>
+    <header>
+      <div>
+        <h1>Immutable Linux Endpoint Hardening</h1>
+        <p class="subtitle">Bazzite / Fedora Atomic workstation (Ryzen 7 5800X3D) — Secure Boot, TPM 2.0, IOMMU &amp; Kernel Lockdown</p>
+      </div>
+      <nav class="nav-links" aria-label="Service Navigation">
+        <a href="../portainer-vaultwarden/">&larr; Portainer &amp; Vaultwarden</a>
+        <a href="../kismet-wireless/">Next: Kali &amp; Kismet RF &rarr;</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>1. Hardware &amp; Kernel Integrity Controls</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>UEFI &amp; Root of Trust <span class="status-pill">VERIFIED</span></h3>
+          <ul>
+            <li>UEFI Secure Boot enabled with custom enrolled Machine Owner Keys (<code>mokutil</code>).</li>
+            <li>Active TPM 2.0 hardware attestation.</li>
+            <li>Read-only immutable OS image deployment via <code>rpm-ostree</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>DMA &amp; Kernel Lockdown <span class="status-pill">ENFORCED</span></h3>
+          <ul>
+            <li>Hardware DMA protection enabled via AMD-Vi (<code>iommu.passthrough=0</code>).</li>
+            <li>Kernel lockdown enforced in integrity mode (<code>lockdown=integrity</code>).</li>
+            <li><code>kexec</code> syscall disabled (<code>sysctl.kernel.kexec_load_disabled=1</code>) to prevent unsigned kernel replacement.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Verification Commands</h2>
+      <pre><code># Verify Secure Boot state
+mokutil --sb-state
+
+# Verify kernel boot arguments (IOMMU, lockdown, kexec)
+rpm-ostree kargs
+
+# Verify kernel lockdown mode
+cat /sys/kernel/security/lockdown</code></pre>
+    </section>
+
+    <section>
+      <h2>3. Operational SOP: Endpoint Kernel Integrity Hardening</h2>
+      <div class="card">
+        <h3>SOP-04: Remediating Kernel Integrity &amp; DMA Isolation Baseline</h3>
+        <p><strong>Issue:</strong> Immutable Linux workstation failed kernel integrity and DMA isolation baseline checks.</p>
+        <ol>
+          <li>Enable SVM / AMD-Vi IOMMU and Secure Boot in UEFI firmware.</li>
+          <li>Enroll signing certificates via <code>mokutil --import</code> and complete MOK verification on reboot.</li>
+          <li>Append <code>iommu.passthrough=0</code>, <code>lockdown=integrity</code>, and <code>sysctl.kernel.kexec_load_disabled=1</code> via <code>rpm-ostree kargs --append</code>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>
+      <span>Service Module: Endpoint Hardening</span>
+      <a href="../../index.html">Return to Main Portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>
