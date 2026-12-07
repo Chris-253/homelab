@@ -1,6 +1,6 @@
 # Infrastructure & Security Homelab Portfolio
 
-**Live Documentation:** `https://earthphoenix.github.io/homelab`
+**Live Documentation:** `https://chris-253.github.io/homelab`
 
 This repository documents a self-hosted virtualization, zero-trust networking, DNS security, and endpoint hardening lab built on a **Lenovo ThinkCentre M920x** (Intel i7-8700T / 16GB RAM) running **Proxmox VE**, alongside an immutable Linux workstation endpoint (**Bazzite / Fedora Atomic**).
 
