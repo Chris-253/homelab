@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelican Game Server | Christopher Shoemaker Homelab</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb"><a href="../../index.html">&larr; Back to Portfolio</a> / services / pelican-gaming</div>
+    <header>
+      <div>
+        <h1>Pelican Game Server</h1>
+        <p class="subtitle">Self-hosted game server management locked behind Tailscale and local desktop access</p>
+      </div>
+      <nav class="nav-links" aria-label="Service Navigation">
+        <a href="../endpoint-hardening/">&larr; Endpoint Hardening</a>
+        <a href="../../index.html">Home</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>1. Access &amp; Network Isolation</h2>
+      <p>
+        I run a game server using <strong>Pelican</strong> on Proxmox. Instead of opening game ports or the web panel to the public internet, the entire setup is kept off the WAN. If you are not on my local desktop or connected to my Tailscale tailnet, you cannot reach the panel or play on the server.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Tailscale-Only Gameplay <span class="status-pill">LOCKED</span></h3>
+          <ul>
+            <li>No router port forwarding for game ports or the Pelican web panel.</li>
+            <li>Friends and remote clients must be authorized on the Tailscale tailnet to connect and play.</li>
+            <li>Local access works directly from my desktop without exposing anything externally.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Containerized Game Nodes <span class="status-pill">ISOLATED</span></h3>
+          <ul>
+            <li>Pelican Wings manages isolated game server containers inside the Proxmox lab.</li>
+            <li>Resource limits (CPU/RAM) keep game workloads from starving core DNS or proxy services.</li>
+            <li>Panel and node communication stays internal to the lab network.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Health &amp; Connectivity Checks</h2>
+      <pre><code># Confirm Tailscale is up so remote players can reach the server
+tailscale status
+
+# Check running Pelican / Wings containers
+docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"</code></pre>
+    </section>
+
+    <section>
+      <h2>3. Troubleshooting Notes</h2>
+      <div class="card">
+        <h3>Player Cannot Connect Over Tailscale</h3>
+        <ol>
+          <li>Verify the player's device is online in <code>tailscale status</code> and has access to the game server node.</li>
+          <li>Confirm the game server container is running in Pelican and listening on the expected port.</li>
+          <li>Verify they are connecting to the Tailscale IP/hostname rather than a public IP.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>
+      <span>Service Module: Pelican Game Server</span>
+      <a href="../../index.html">Return to Main Portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>

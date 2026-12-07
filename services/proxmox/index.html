@@ -23,7 +23,7 @@
     <section>
       <h2>1. Architecture &amp; Role</h2>
       <p>
-        Proxmox VE serves as the bare-metal virtualization layer for the lab, isolating network infrastructure, containerized applications, and security auditing tools into separate Linux VMs and LXC containers connected via virtual bridges (<code>vmbr0</code>).
+        Proxmox VE is the bare-metal hypervisor for the lab, keeping DNS, reverse proxying, Docker stacks, and the Pelican game server separated into their own VMs and containers on <code>vmbr0</code>.
       </p>
       <div class="grid-2">
         <div class="card">
@@ -36,11 +36,11 @@
           </ul>
         </div>
         <div class="card">
-          <h3>Isolation &amp; Access Controls <span class="status-pill">ENFORCED</span></h3>
+          <h3>How Proxmox Is Secured <span class="status-pill">ENFORCED</span></h3>
           <ul>
-            <li>Web UI (<code>:8006</code>) and SSH (<code>:22</code>) inaccessible from public WAN.</li>
-            <li>SSH key-based authentication enforced; password login disabled.</li>
-            <li>60-day credential rotation policy on hypervisor root/admin accounts.</li>
+            <li><strong>Desktop or Tailscale only:</strong> You can only reach Proxmox (<code>:8006</code> / SSH) or its services from my desktop or over Tailscale—otherwise there is no communication.</li>
+            <li>Zero port forwarding on the router; SSH key-only login with password auth disabled.</li>
+            <li>60-day credential rotation on hypervisor admin accounts.</li>
           </ul>
         </div>
       </div>

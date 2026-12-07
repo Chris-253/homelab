@@ -17,8 +17,8 @@
           <span class="badge">Tailscale Zero-Trust</span>
           <span class="badge">AdGuard DNS</span>
           <span class="badge">Nginx Reverse Proxy</span>
+          <span class="badge">Pelican Game Server</span>
           <span class="badge">Linux Hardening</span>
-          <span class="badge">Kismet BLE/Wi-Fi</span>
         </div>
       </div>
       <nav class="nav-links" aria-label="Primary Navigation">
@@ -32,7 +32,7 @@
     <section id="overview">
       <h2>1. Lab Purpose &amp; Design Principles</h2>
       <p>
-        This environment serves as a hands-on testbed for practicing systems administration, network segmentation, zero-trust remote access, and endpoint integrity verification without exposing administrative interfaces to the public internet. All services are documented with repeatable Standard Operating Procedures (SOPs) and asset inventories.
+        I built this lab to practice systems administration, network segmentation, and locking down self-hosted services without exposing anything to the public internet. Access to Proxmox and every service on it is restricted strictly to my local desktop and authenticated Tailscale devices—if you aren't on one of those two, there is no communication with the host or its services.
       </p>
     </section>
 
@@ -77,9 +77,9 @@
 
           <!-- Guest 4 -->
           <rect x="655" y="172" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
-          <text x="745" y="196" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Security Audit VM</text>
-          <text x="745" y="216" fill="#79c0ff" font-family="monospace" font-size="11" text-anchor="middle">Kali Linux + Kismet</text>
-          <text x="745" y="235" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Passive RF / BLE Recon</text>
+          <text x="745" y="196" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Game Server Node</text>
+          <text x="745" y="216" fill="#79c0ff" font-family="monospace" font-size="11" text-anchor="middle">Pelican Panel + Wings</text>
+          <text x="745" y="235" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Tailscale-Only Access</text>
         </svg>
       </div>
     </section>
@@ -108,9 +108,9 @@
           <h3>Endpoint Hardening <span class="status-pill">VERIFIED</span></h3>
           <p>Immutable Linux workstation (Bazzite / Fedora Atomic) with Secure Boot MOK, TPM 2.0, AMD-Vi IOMMU, and kernel lockdown.</p>
         </a>
-        <a class="card card-link" href="services/kismet-wireless/">
-          <h3>Kali &amp; Kismet RF <span class="status-pill">AUDITED</span></h3>
-          <p>Passive 802.11 Wi-Fi and Bluetooth Low Energy (BLE) reconnaissance, beacon baselining, and emitter auditing.</p>
+        <a class="card card-link" href="services/pelican-gaming/">
+          <h3>Pelican Game Server <span class="status-pill">TAILSCALE-ONLY</span></h3>
+          <p>Self-hosted game server on Proxmox with zero open WAN ports—even remote gameplay requires Tailscale.</p>
         </a>
       </div>
     </section>
@@ -152,6 +152,11 @@
             <td>Container lifecycle management and self-hosted encrypted credential vault</td>
           </tr>
           <tr>
+            <td><strong><a href="services/pelican-gaming/">Pelican Game Server</a></strong></td>
+            <td>Proxmox VM / Docker</td>
+            <td>Self-hosted game server only reachable or playable from my desktop or over Tailscale</td>
+          </tr>
+          <tr>
             <td><strong><a href="services/endpoint-hardening/">Bazzite / Fedora Atomic</a></strong></td>
             <td>Workstation Endpoint (Ryzen 7 5800X3D)</td>
             <td>Immutable OS enforcing Secure Boot, TPM 2.0, IOMMU, and kernel lockdown</td>
@@ -164,11 +169,11 @@
       <h2>5. Implemented Security &amp; Hardening Controls</h2>
       <div class="grid-2">
         <div class="card">
-          <h3>Zero-Trust Perimeter <span class="status-pill">ACTIVE</span></h3>
+          <h3>Desktop or Tailscale Only <span class="status-pill">LOCKED</span></h3>
           <ul>
-            <li>No port forwarding (80/443/22/8006) exposed on the residential WAN edge.</li>
-            <li>Remote management restricted exclusively to authenticated Tailscale tailnet nodes.</li>
-            <li>Internal web UIs routed behind Nginx Proxy Manager with TLS certificates.</li>
+            <li>The only paths into Proxmox and its services are my local desktop or an authenticated Tailscale node.</li>
+            <li>No port forwarding (80/443/22/8006/game ports) on the router—without Tailscale or desktop access, there is no communication at all.</li>
+            <li>Internal web UIs are routed behind Nginx Proxy Manager with TLS.</li>
           </ul>
         </div>
         <div class="card">
@@ -188,10 +193,11 @@
           </ul>
         </div>
         <div class="card">
-          <h3>Wireless &amp; RF Visibility <span class="status-pill">AUDITED</span></h3>
+          <h3>Pelican Game Server Isolation <span class="status-pill">ACTIVE</span></h3>
           <ul>
-            <li>Deployed Kismet on Kali Linux for passive 802.11 Wi-Fi and Bluetooth Low Energy (BLE) monitoring.</li>
-            <li>Baselined local wireless beacons, client probe behavior, and unauthorized nearby emitters.</li>
+            <li>Game server runs in isolated containers managed by Pelican on Proxmox.</li>
+            <li>No public IP or router port forwarding—players must connect over Tailscale to join.</li>
+            <li>Keeps game traffic completely off the public WAN while staying simple for friends to access.</li>
           </ul>
         </div>
       </div>
