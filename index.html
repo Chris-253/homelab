@@ -11,14 +11,13 @@
     <header>
       <div>
         <h1>Christopher Shoemaker — Infrastructure &amp; Security Lab</h1>
-        <p class="subtitle">Self-Hosted Proxmox Virtualization, Zero-Trust Remote Access &amp; Endpoint Hardening Documentation</p>
+        <p class="subtitle">Self-Hosted Proxmox Virtualization, Zero-Trust Remote Access &amp; Service Documentation</p>
         <div class="badges">
           <span class="badge">Proxmox VE</span>
           <span class="badge">Tailscale Zero-Trust</span>
           <span class="badge">AdGuard DNS</span>
           <span class="badge">Nginx Reverse Proxy</span>
           <span class="badge">Pelican Game Server</span>
-          <span class="badge">Linux Hardening</span>
         </div>
       </div>
       <nav class="nav-links" aria-label="Primary Navigation">
@@ -104,10 +103,6 @@
           <h3>Portainer &amp; Vaultwarden <span class="status-pill">CONTAINERS</span></h3>
           <p>Docker Engine lifecycle management, isolated container bridge networks, and self-hosted encrypted credential vault.</p>
         </a>
-        <a class="card card-link" href="services/endpoint-hardening/">
-          <h3>Endpoint Hardening <span class="status-pill">VERIFIED</span></h3>
-          <p>Immutable Linux workstation (Bazzite / Fedora Atomic) with Secure Boot MOK, TPM 2.0, AMD-Vi IOMMU, and kernel lockdown.</p>
-        </a>
         <a class="card card-link" href="services/pelican-gaming/">
           <h3>Pelican Game Server <span class="status-pill">TAILSCALE-ONLY</span></h3>
           <p>Self-hosted game server on Proxmox with zero open WAN ports—even remote gameplay requires Tailscale.</p>
@@ -156,11 +151,6 @@
             <td>Proxmox VM / Docker</td>
             <td>Self-hosted game server only reachable or playable from my desktop or over Tailscale</td>
           </tr>
-          <tr>
-            <td><strong><a href="services/endpoint-hardening/">Bazzite / Fedora Atomic</a></strong></td>
-            <td>Workstation Endpoint (Ryzen 7 5800X3D)</td>
-            <td>Immutable OS enforcing Secure Boot, TPM 2.0, IOMMU, and kernel lockdown</td>
-          </tr>
         </tbody>
       </table>
     </section>
@@ -182,14 +172,6 @@
             <li>Mandatory <strong>60-day credential rotation</strong> across hypervisor, SSH, and service admin accounts.</li>
             <li>SSH key-based authentication enforced with password login disabled on Linux guests.</li>
             <li>Least-privilege service separation across distinct VMs and Docker networks.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Linux Endpoint Integrity <span class="status-pill">VERIFIED</span></h3>
-          <ul>
-            <li>Configured UEFI Secure Boot with custom enrolled MOK keys and active TPM 2.0 attestation.</li>
-            <li>Enabled hardware DMA protection via AMD-Vi / <code>iommu.passthrough=0</code>.</li>
-            <li>Applied <code>lockdown=integrity</code> and disabled <code>kexec</code> via <code>rpm-ostree kargs</code>.</li>
           </ul>
         </div>
         <div class="card">
@@ -222,9 +204,9 @@
           <p><strong>Resolution:</strong> Resized Proxmox virtual disk, extended guest LVM logical volume and ext4 filesystem online (<code>lvextend -r</code>), and implemented log rotation caps.</p>
         </div>
         <div class="card">
-          <h3>SOP-04: Endpoint Kernel Integrity Hardening</h3>
-          <p><strong>Issue:</strong> Immutable Linux workstation failed kernel integrity and DMA isolation baseline checks.</p>
-          <p><strong>Resolution:</strong> Enabled IOMMU in UEFI firmware, enrolled signing certificates via <code>mokutil</code>, and appended <code>lockdown=integrity</code> and <code>sysctl.kernel.kexec_load_disabled=1</code>.</p>
+          <h3>SOP-04: Pelican Game Server Access</h3>
+          <p><strong>Goal:</strong> Let friends play on the self-hosted game server without opening any ports on the home router.</p>
+          <p><strong>Setup:</strong> Keep Pelican Panel and game container ports bound internally, and require players to join the Tailscale tailnet so all game traffic rides over encrypted WireGuard tunnels.</p>
         </div>
       </div>
     </section>

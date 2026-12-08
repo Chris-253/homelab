@@ -1,28 +1,37 @@
-# Homelab Portfolio
+# Chris's Homelab
 
-**Live Site:** `https://chris-253.github.io/homelab`
+**Live Portfolio:** [`https://chris-253.github.io/homelab`](https://chris-253.github.io/homelab)
 
-This repo documents my homelab running on a **Lenovo ThinkCentre M920x** (Intel i7-8700T / 16GB RAM) with **Proxmox VE**, alongside my **Bazzite / Fedora Atomic** workstation.
+Welcome to the docs for my tiny-but-mighty homelab. Everything runs on a **Lenovo ThinkCentre M920x** (i7-8700T / 16GB RAM) tucked away running **Proxmox VE**. It's my sandbox for breaking things, fixing them, writing down how I fixed them so Future Me doesn't have to re-learn it at 2 AM, and keeping everything locked down tight.
 
-## How Everything Is Locked Down
+## The Golden Rule: Desktop or Tailscale (No Exceptions)
 
-- **Desktop or Tailscale Only:** The only way to reach Proxmox or any service running on it is from my desktop or over **Tailscale**. Nothing is port-forwarded on the router, so if you aren't on my desktop or my tailnet, there is no communication with Proxmox or its services at all.
-- **Tailscale-Only Game Server:** I also run a game server on **Pelican**. Just like the rest of the lab, there are no open WAN ports—even playing on the server remotely requires Tailscale.
-- **Clean Service Separation & SOPs:** Each service lives in its own VM or container with notes, health checks, and fixes for issues I've actually run into.
+I don't like port forwarding on a residential router. There are **zero** open WAN ports here—not for SSH, not for Proxmox, not for web panels, and not even for game servers.
 
-## Folder Layout
+- **If you're on my desktop or on my Tailscale tailnet:** Everything works seamlessly.
+- **If you're not:** There is literally no communication with Proxmox or any of its services.
+
+That goes for my **Pelican** game server too—even if you just want to hop on and play, you're going through Tailscale.
+
+## What's Running
+
+- **[Proxmox VE](services/proxmox/)** — Bare-metal hypervisor keeping VMs and containers separated.
+- **[Tailscale & Nginx Proxy Manager](services/tailscale-nginx/)** — WireGuard mesh + internal HTTPS reverse proxy so nothing is plain HTTP or raw `IP:port`.
+- **[AdGuard Home](services/adguard-dns/)** — Network-wide DNS sinkhole and split-horizon DNS for internal hostnames.
+- **[Portainer, Vaultwarden & Docker Stack](services/portainer-vaultwarden/)** — Container management, self-hosted password vault, and **Open WebUI** sitting on standby for when I get my dedicated LLM PC set back up.
+- **[Pelican Game Server](services/pelican-gaming/)** — Self-hosted game server locked behind Tailscale.
+
+## Repo Layout
 
 ```text
 homelab/
-├── index.html                        # Main portfolio page
-├── assets/
-│   └── style.css                     # Shared stylesheet
+├── index.html                        # GitHub Pages site
+├── assets/style.css                  # Dark-mode styling
 ├── images/                           # Redacted screenshots
-└── services/                         # Per-service docs & notes
-    ├── proxmox/                      # Proxmox VE host, access rules & storage
-    ├── tailscale-nginx/              # Tailscale mesh & Nginx Proxy Manager
-    ├── adguard-dns/                  # AdGuard Home DNS & split-horizon DNS
-    ├── portainer-vaultwarden/        # Portainer & Vaultwarden containers
-    ├── endpoint-hardening/           # Bazzite Secure Boot, TPM 2.0 & IOMMU
-    └── pelican-gaming/               # Pelican game server (Tailscale-only)
+└── services/                         # Per-service notes & troubleshooting
+    ├── proxmox/
+    ├── tailscale-nginx/
+    ├── adguard-dns/
+    ├── portainer-vaultwarden/
+    └── pelican-gaming/
 ```
