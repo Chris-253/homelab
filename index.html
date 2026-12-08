@@ -19,6 +19,7 @@
           <span class="badge">Nginx Proxy Manager</span>
           <span class="badge">Portainer &amp; Vaultwarden</span>
           <span class="badge">Pelican Game Server</span>
+          <span class="badge">Ollama &amp; Open WebUI</span>
           <span class="badge">Kali Linux</span>
         </div>
       </div>
@@ -53,6 +54,14 @@
           <text x="300" y="167" fill="#38bdf8" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Local Lab Switch</text>
           <text x="300" y="187" fill="#8b949e" font-family="monospace" font-size="11" text-anchor="middle">Wired LAN</text>
 
+          <!-- Dedicated LLM PC -->
+          <line x1="300" y1="210" x2="300" y2="245" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="195" y="245" width="210" height="90" rx="8" fill="#1f2630" stroke="#3fb950" stroke-width="1.5"/>
+          <text x="300" y="268" fill="#3fb950" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Dedicated LLM PC (UFW)</text>
+          <text x="300" y="287" fill="#79c0ff" font-family="monospace" font-size="10" text-anchor="middle">Ollama + Glances</text>
+          <text x="300" y="305" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">5600X / 32GB / RX 6700 XT</text>
+          <text x="300" y="322" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Qwen 3.5 (4B &amp; 9B)</text>
+
           <!-- Proxmox Host -->
           <line x1="375" y1="172" x2="435" y2="172" stroke="#38bdf8" stroke-width="2"/>
           <rect x="435" y="20" width="420" height="315" rx="10" fill="#0d1117" stroke="#3fb950" stroke-width="1.5"/>
@@ -74,7 +83,7 @@
           <rect x="455" y="166" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
           <text x="545" y="190" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Docker Apps</text>
           <text x="545" y="210" fill="#79c0ff" font-family="monospace" font-size="11" text-anchor="middle">Portainer + Vaultwarden</text>
-          <text x="545" y="229" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Open WebUI (Standby)</text>
+          <text x="545" y="229" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Open WebUI (Active)</text>
 
           <!-- Guest 4 -->
           <rect x="655" y="166" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
@@ -108,7 +117,11 @@
         </a>
         <a class="card card-link" href="services/portainer-vaultwarden/">
           <h3>Portainer &amp; Vaultwarden <span class="status-pill">DOCKER</span></h3>
-          <p>Docker container management, self-hosted password manager, and Open WebUI on standby for a local LLM.</p>
+          <p>Docker container management, self-hosted password manager, and active Open WebUI container.</p>
+        </a>
+        <a class="card card-link" href="services/llm-stack/">
+          <h3>Local LLM Stack <span class="status-pill">ACTIVE</span></h3>
+          <p>Dedicated Ryzen 5600X / RX 6700 XT (12GB) PC running Ollama with Qwen 3.5 4B &amp; 9B, wired into Open WebUI.</p>
         </a>
         <a class="card card-link" href="services/pelican-gaming/">
           <h3>Pelican Game Server <span class="status-pill">TAILSCALE-ONLY</span></h3>
@@ -155,7 +168,12 @@
           <tr>
             <td><strong><a href="services/portainer-vaultwarden/">Portainer &amp; Vaultwarden</a></strong></td>
             <td>Docker Engine</td>
-            <td>Container management and self-hosted password manager (plus Open WebUI in standby for local LLM hosting)</td>
+            <td>Container management, self-hosted password manager, and active Open WebUI container</td>
+          </tr>
+          <tr>
+            <td><strong><a href="services/llm-stack/">Dedicated LLM PC</a></strong></td>
+            <td>Ryzen 5 5600X, 32GB DDR4, RX 6700 XT (12GB)</td>
+            <td>Runs Ollama (Qwen 3.5 4B &amp; 9B) and Glances behind local UFW rules</td>
           </tr>
           <tr>
             <td><strong><a href="services/pelican-gaming/">Pelican Game Server</a></strong></td>
@@ -198,6 +216,14 @@
           </ul>
         </div>
         <div class="card">
+          <h3>Separate LLM PC (UFW) <span class="status-pill">LAN / UFW</span></h3>
+          <ul>
+            <li>The Ollama PC (Ryzen 5600X / 32GB DDR4 / RX 6700 XT 12GB) is its own physical machine outside Proxmox's VM firewall rules.</li>
+            <li>Protected with its own local <strong>UFW</strong> rules (centered around SSH and required ports) and no public WAN exposure.</li>
+            <li>Serves Qwen 3.5 4B and 9B (including a custom 32k-context <code>Qwen 3.5 9b LAB</code> preset) to Open WebUI.</li>
+          </ul>
+        </div>
+        <div class="card">
           <h3>Separate Password Vaults <span class="status-pill">HEALTHY</span></h3>
           <ul>
             <li>Vaultwarden only holds homelab-specific logins (Tailscale, AdGuard, Proxmox, and internal services).</li>
@@ -210,8 +236,14 @@
 
     <section id="screenshots">
       <h2>6. Screenshots</h2>
-      <p>Views from the Proxmox node, AdGuard Home dashboard, and Portainer container stack.</p>
+      <p>Views from Homepage, Proxmox, AdGuard Home, Portainer, and Open WebUI.</p>
       <div class="screenshot-grid">
+        <figure class="shot">
+          <a href="images/homepage.jpg" target="_blank" rel="noopener">
+            <img src="images/homepage.jpg" alt="Homepage Lab Dashboard" />
+          </a>
+          <figcaption>Homepage dashboard aggregating Proxmox, Portainer, AdGuard Home, Nginx Proxy Manager, Pelican, Open WebUI, Ollama (RX 6700 XT), and Vaultwarden.</figcaption>
+        </figure>
         <figure class="shot">
           <a href="images/proxmox.png" target="_blank" rel="noopener">
             <img src="images/proxmox.png" alt="Proxmox VE Node Summary" />
@@ -228,7 +260,13 @@
           <a href="images/portainer.png" target="_blank" rel="noopener">
             <img src="images/portainer.png" alt="Portainer Container Stack" />
           </a>
-          <figcaption>Portainer container view showing running AdGuard Home, Nginx Proxy Manager, Portainer, and Vaultwarden stacks (with Open WebUI on standby for local LLM hosting).</figcaption>
+          <figcaption>Portainer container view showing all 5 core containers running and healthy (including Open WebUI).</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="images/openwebui.png" target="_blank" rel="noopener">
+            <img src="images/openwebui.png" alt="Open WebUI with Qwen 3.5 9b LAB" />
+          </a>
+          <figcaption>Open WebUI running the custom Qwen 3.5 9b LAB preset (32k context tuned for the RX 6700 XT's 12GB VRAM).</figcaption>
         </figure>
       </div>
     </section>

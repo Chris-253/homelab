@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local LLM Stack (Ollama &amp; Open WebUI) | Chris Shoemaker Homelab</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb"><a href="../../index.html">&larr; Back to Portfolio</a> / services / llm-stack</div>
+    <header>
+      <div>
+        <h1>Local LLM Stack (Ollama &amp; Open WebUI)</h1>
+        <p class="subtitle">Dedicated GPU host running Ollama + Glances, paired with Open WebUI in Docker</p>
+      </div>
+      <nav class="nav-links" aria-label="Service Navigation">
+        <a href="../kali-testing/">&larr; Kali Firewall Testing</a>
+        <a href="../../index.html">Home</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>1. Hardware &amp; Setup</h2>
+      <p>
+        Open WebUI runs in Docker on the Proxmox side behind Nginx Proxy Manager, while the actual LLM inference runs on a separate physical PC dedicated to GPU tasks. Keeping it on its own box lets me run local models on a 12GB GPU without taking resources away from Proxmox VMs.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Dedicated LLM PC <span class="status-pill">ONLINE</span></h3>
+          <ul>
+            <li><strong>CPU:</strong> AMD Ryzen 5 5600X</li>
+            <li><strong>Memory:</strong> 32GB DDR4 RAM</li>
+            <li><strong>GPU:</strong> AMD RX 6700 XT (12GB VRAM)</li>
+            <li><strong>Services:</strong> Ollama (LLM API) + Glances (system vitals for Homepage)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Models &amp; Tuning <span class="status-pill">ACTIVE</span></h3>
+          <ul>
+            <li><strong>Qwen 3.5 4B:</strong> Fast model for quick questions and lighter tasks.</li>
+            <li><strong>Qwen 3.5 9B:</strong> Main model for coding, debugging, and networking questions.</li>
+            <li><strong>Qwen 3.5 9b LAB (Custom Preset):</strong> Tuned in Open WebUI with a <strong>32k context window</strong> (<code>32768</code>), giving plenty of room for logs and configs while staying cleanly inside the 6700 XT's 12GB VRAM.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Host Firewall &amp; Access</h2>
+      <div class="card">
+        <h3>Separate Physical Host (UFW) <span class="status-pill amber">LAN / UFW</span></h3>
+        <ul>
+          <li>Because the LLM PC is its own physical machine, it does not sit behind Proxmox's VM firewall rules.</li>
+          <li>Instead, it uses its own local <strong>UFW</strong> firewall rules on the host (focused on SSH and required service ports) with zero public WAN exposure.</li>
+          <li>Web access goes through Open WebUI behind Nginx Proxy Manager and Tailscale.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Quick Status Commands</h2>
+      <pre><code># Check loaded models and whether they fit 100% in GPU VRAM
+ollama ps
+
+# Check Ollama and Glances services on the LLM PC
+sudo systemctl status ollama
+ss -tulpn | grep -E ':(11434|61208)\b'</code></pre>
+    </section>
+
+    <footer>
+      <span>Service: Local LLM Stack</span>
+      <a href="../../index.html">Return to Main Portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>

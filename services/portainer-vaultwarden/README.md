@@ -7,7 +7,7 @@ Docker management via **Portainer CE**, running the core containerized services.
 - **vaultwarden** (`vaultwarden/server:latest`): Self-hosted password vault (`healthy`), served over HTTPS behind Nginx Proxy Manager. Only stores homelab-specific logins (Tailscale, AdGuard, Proxmox, etc.), kept completely separate from my public-facing password manager.
 - **nginx-proxy-manager** (`jc21/nginx-proxy-manager:latest`): Internal HTTPS reverse proxy (`running`).
 - **adguardhome** (`adguard/adguardhome:latest`): Network-wide DNS filtering (`running`).
-- **open-webui** (`ghcr.io/open-webui/open-webui:main`): Local LLM web interface (`exited - code 0`, on standby until I set my dedicated LLM PC back up).
+- **open-webui** (`ghcr.io/open-webui/open-webui:main`): Active (`healthy`) local LLM web interface connected to my dedicated Ollama PC.
 
 ## Quick Commands
 ```bash

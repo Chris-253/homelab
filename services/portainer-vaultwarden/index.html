@@ -12,7 +12,7 @@
     <header>
       <div>
         <h1>Portainer, Vaultwarden &amp; Docker Stack</h1>
-        <p class="subtitle">Docker container management, self-hosted password manager, and Open WebUI on standby</p>
+        <p class="subtitle">Docker container management, self-hosted password manager, and active Open WebUI container</p>
       </div>
       <nav class="nav-links" aria-label="Service Navigation">
         <a href="../adguard-dns/">&larr; AdGuard DNS</a>
@@ -34,7 +34,7 @@
           <h3>Vaultwarden &amp; Open WebUI <span class="status-pill">CONTAINERS</span></h3>
           <ul>
             <li><strong>Vaultwarden</strong> (<code>vaultwarden/server:latest</code>): Self-hosted password manager strictly for homelab logins (Tailscale, AdGuard, Proxmox, etc.), served over HTTPS behind Nginx Proxy Manager. Public accounts stay in a separate password manager so a third-party breach never touches lab access.</li>
-            <li><strong>Open WebUI</strong> (<code>ghcr.io/open-webui/open-webui:main</code>): Local LLM web interface kept on standby (<code>exited - code 0</code>) until I get my dedicated LLM PC set back up.</li>
+            <li><strong>Open WebUI</strong> (<code>ghcr.io/open-webui/open-webui:main</code>): Active (<code>healthy</code>) local LLM web interface connected to my dedicated Ollama PC over the LAN.</li>
           </ul>
         </div>
       </div>

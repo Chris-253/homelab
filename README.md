@@ -18,7 +18,8 @@ That goes for my **Pelican** game server too. Even if you just want to hop on an
 - **[Proxmox VE](services/proxmox/)** : Main server keeping VMs and containers separated.
 - **[Tailscale & Nginx Proxy Manager](services/tailscale-nginx/)** : Tailscale VPN + internal HTTPS reverse proxy so I don't have to memorize raw IPv4s and ports.
 - **[AdGuard Home](services/adguard-dns/)** : Network-wide DNS ad/tracker blocking and internal DNS names.
-- **[Portainer, Vaultwarden & Docker Stack](services/portainer-vaultwarden/)** : Container management, self-hosted password manager, and **Open WebUI** sitting on standby for when I get my dedicated LLM PC set back up.
+- **[Portainer, Vaultwarden & Docker Stack](services/portainer-vaultwarden/)** : Container management, self-hosted password manager, and active **Open WebUI** container.
+- **[Local LLM Stack (Ollama & Open WebUI)](services/llm-stack/)** : Dedicated GPU PC (Ryzen 5 5600X, 32GB DDR4, RX 6700 XT 12GB VRAM) running Qwen 3.5 4B and 9B with UFW host firewall rules.
 - **[Pelican Game Server](services/pelican-gaming/)** : Self-hosted game server locked behind Tailscale.
 - **[Kali Linux Firewall Testing](services/kali-testing/)** : Kept outside the VM firewall rules to simulate an outside threat and check what ports/services are exposed.
 
@@ -35,5 +36,6 @@ homelab/
     ├── adguard-dns/
     ├── portainer-vaultwarden/
     ├── pelican-gaming/
-    └── kali-testing/
+    ├── kali-testing/
+    └── llm-stack/
 ```
