@@ -20,6 +20,7 @@ That goes for my **Pelican** game server too. Even if you just want to hop on an
 - **[AdGuard Home](services/adguard-dns/)** : Network-wide DNS ad/tracker blocking and internal DNS names.
 - **[Portainer, Vaultwarden & Docker Stack](services/portainer-vaultwarden/)** : Container management, self-hosted password manager, and **Open WebUI** sitting on standby for when I get my dedicated LLM PC set back up.
 - **[Pelican Game Server](services/pelican-gaming/)** : Self-hosted game server locked behind Tailscale.
+- **[Kali Linux Firewall Testing](services/kali-testing/)** : Kept outside the VM firewall rules to simulate an outside threat and check what ports/services are exposed.
 
 ## Repo Layout
 
@@ -33,5 +34,6 @@ homelab/
     ├── tailscale-nginx/
     ├── adguard-dns/
     ├── portainer-vaultwarden/
-    └── pelican-gaming/
+    ├── pelican-gaming/
+    └── kali-testing/
 ```

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kali Linux Firewall Testing | Chris Shoemaker Homelab</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumb"><a href="../../index.html">&larr; Back to Portfolio</a> / services / kali-testing</div>
+    <header>
+      <div>
+        <h1>Kali Linux: Firewall &amp; Exposure Testing</h1>
+        <p class="subtitle">Simulating an outside device to check which ports and services are actually visible</p>
+      </div>
+      <nav class="nav-links" aria-label="Service Navigation">
+        <a href="../pelican-gaming/">&larr; Pelican Game Server</a>
+        <a href="../../index.html">Home</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>1. How I Use Kali in the Lab</h2>
+      <p>
+        I keep firewall rules on my Proxmox VMs so only devices and VMs inside those rules can see what's running. The one exception is my <strong>Kali Linux</strong> VM, which I intentionally leave outside of those allow rules so it acts like an outside threat.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Checking What's Exposed <span class="status-pill">TESTING</span></h3>
+          <ul>
+            <li>Kali sits outside the VM firewall rules to simulate an untrusted machine.</li>
+            <li>I use it to scan the lab and verify which ports and services are actually reachable.</li>
+            <li>Helps catch anything I accidentally left open before assuming a rule works.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Next Steps <span class="status-pill amber">PLANNED</span></h3>
+          <ul>
+            <li>Tighten the internal VM firewall rules even further.</li>
+            <li>Lock down service-to-service access so VMs that don't need to talk to each other can't.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Quick Scan Check</h2>
+      <pre><code># Check which ports are visible from the Kali VM
+nmap -sT -Pn &lt;target-vm-ip&gt;</code></pre>
+    </section>
+
+    <footer>
+      <span>Service: Kali Linux Firewall Testing</span>
+      <a href="../../index.html">Return to Main Portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>
