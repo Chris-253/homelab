@@ -2,7 +2,7 @@
 
 **Live Site:** [`https://chris-253.github.io/homelab`](https://chris-253.github.io/homelab)
 
-Welcome to the docs for my homelab. Everything runs on a **Lenovo ThinkCentre M920x** (i7-8700T, 16GB RAM) with **Proxmox VE**. It's where I host my own services, keep my network clean, and experiment without exposing anything to the public internet.
+Welcome to the docs for my homelab. Everything runs on a **Lenovo ThinkCentre M920x** (i7-8700T, 32GB RAM) with **Proxmox VE**. It's where I host my own services, keep my network clean, and experiment without exposing anything to the public internet.
 
 ## The Golden Rule: Desktop or Tailscale (No Exceptions)
 
