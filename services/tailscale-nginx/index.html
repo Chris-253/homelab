@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tailscale &amp; Nginx Proxy Manager | Christopher Shoemaker Homelab</title>
+  <title>Tailscale &amp; Nginx Proxy Manager | Chris Shoemaker Homelab</title>
   <link rel="stylesheet" href="../../assets/style.css" />
 </head>
 <body>
@@ -12,7 +12,7 @@
     <header>
       <div>
         <h1>Tailscale &amp; Nginx Proxy Manager</h1>
-        <p class="subtitle">WireGuard mesh remote access paired with an internal HTTPS reverse proxy</p>
+        <p class="subtitle">Private VPN access paired with an internal HTTPS reverse proxy</p>
       </div>
       <nav class="nav-links" aria-label="Service Navigation">
         <a href="../proxmox/">&larr; Proxmox</a>
@@ -27,18 +27,18 @@
       </p>
       <div class="grid-2">
         <div class="card">
-          <h3>Tailscale Mesh <span class="status-pill">ACTIVE</span></h3>
+          <h3>Tailscale VPN <span class="status-pill">ACTIVE</span></h3>
           <ul>
-            <li>Encrypted WireGuard connections between my devices.</li>
-            <li>Zero inbound port forwards on the router.</li>
+            <li>Encrypted private connections between my devices.</li>
+            <li>Zero open ports on the router.</li>
             <li>MagicDNS pointed at AdGuard Home so internal names work remotely too.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Nginx Proxy Manager <span class="status-pill">TLS</span></h3>
+          <h3>Nginx Proxy Manager <span class="status-pill">HTTPS</span></h3>
           <ul>
-            <li>Handles HTTPS/TLS for internal web panels.</li>
-            <li>Maps friendly hostnames to internal container/VM IPs and ports.</li>
+            <li>Handles HTTPS for internal web panels.</li>
+            <li>Maps friendly names to internal container/VM IPs and ports.</li>
             <li>Saves me from having to memorize raw IPv4s.</li>
           </ul>
         </div>
@@ -47,7 +47,7 @@
 
     <section>
       <h2>2. Quick Status Commands</h2>
-      <pre><code># Check Tailscale mesh peers
+      <pre><code># Check Tailscale connected devices
 tailscale status
 
 # Check listening web/proxy ports

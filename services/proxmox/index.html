@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Proxmox VE | Christopher Shoemaker Homelab</title>
+  <title>Proxmox VE | Chris Shoemaker Homelab</title>
   <link rel="stylesheet" href="../../assets/style.css" />
 </head>
 <body>
@@ -11,8 +11,8 @@
     <div class="breadcrumb"><a href="../../index.html">&larr; Back to Portfolio</a> / services / proxmox</div>
     <header>
       <div>
-        <h1>Proxmox VE Hypervisor</h1>
-        <p class="subtitle">Bare-metal virtualization on a Lenovo ThinkCentre M920x (Intel i7-8700T / 16GB RAM)</p>
+        <h1>Proxmox VE</h1>
+        <p class="subtitle">Main host on a Lenovo ThinkCentre M920x (Intel i7-8700T / 16GB RAM)</p>
       </div>
       <nav class="nav-links" aria-label="Service Navigation">
         <a href="../../index.html">Home</a>
@@ -23,7 +23,7 @@
     <section>
       <h2>1. Setup &amp; Access Rules</h2>
       <p>
-        Proxmox VE is the main hypervisor for the lab, keeping DNS, reverse proxying, Docker stacks, and the Pelican game server separated into their own VMs and containers on <code>vmbr0</code>.
+        Proxmox VE is the main host for the lab, keeping DNS, reverse proxying, Docker apps, and the Pelican game server separated into their own VMs and containers on <code>vmbr0</code>.
       </p>
       <div class="grid-2">
         <div class="card">
@@ -32,7 +32,7 @@
             <li><strong>Host:</strong> Lenovo ThinkCentre M920x</li>
             <li><strong>CPU:</strong> Intel Core i7-8700T (6C / 12T)</li>
             <li><strong>Memory:</strong> 16GB DDR4</li>
-            <li><strong>Hypervisor:</strong> Proxmox VE (KVM + LXC)</li>
+            <li><strong>OS:</strong> Proxmox VE (KVM + LXC)</li>
           </ul>
         </div>
         <div class="card">
@@ -40,7 +40,7 @@
           <ul>
             <li><strong>Desktop or Tailscale only:</strong> You can only reach Proxmox (<code>:8006</code> / SSH) or its services from my desktop or over Tailscale. Otherwise, there is no communication.</li>
             <li>Zero port forwarding on the router.</li>
-            <li>Workloads stay separated across distinct VMs and containers.</li>
+            <li>Services stay separated across distinct VMs and containers.</li>
           </ul>
         </div>
       </div>

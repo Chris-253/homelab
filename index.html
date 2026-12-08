@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christopher Shoemaker | Homelab Portfolio</title>
+  <title>Chris Shoemaker - Homelab Breakdown</title>
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>Christopher Shoemaker: Homelab</h1>
-        <p class="subtitle">Self-hosted Proxmox virtualization, Tailscale-only remote access, and containerized services</p>
+        <h1>Chris Shoemaker - Homelab Breakdown</h1>
+        <p class="subtitle">Self-hosted Proxmox server, Tailscale private access, and Docker services</p>
         <div class="badges">
           <span class="badge">Proxmox VE</span>
           <span class="badge">Tailscale</span>
@@ -22,9 +22,9 @@
         </div>
       </div>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#architecture">Topology</a>
+        <a href="#architecture">Layout</a>
         <a href="#services">Services</a>
-        <a href="#access">How Access Works</a>
+        <a href="#access">Access Rules</a>
         <a href="#screenshots">Screenshots</a>
       </nav>
     </header>
@@ -32,14 +32,14 @@
     <section id="overview">
       <h2>1. About This Lab</h2>
       <p>
-        This is my homelab running on a Lenovo ThinkCentre M920x. I built it to host the services I actually use day to day without opening anything up to the public internet. Everything stays tucked behind my local network and Tailscale, and I use Nginx Proxy Manager and AdGuard Home mostly so I don't have to memorize a pile of IPv4 addresses and port numbers.
+        This is my homelab running on a Lenovo ThinkCentre M920x. I built it to host the services I actually use day to day without opening anything up to the public internet. Everything stays behind my local network and Tailscale, and I use Nginx Proxy Manager and AdGuard Home mostly so I don't have to memorize a pile of IPv4 addresses and port numbers.
       </p>
     </section>
 
     <section id="architecture">
-      <h2>2. Network &amp; Virtualization Topology</h2>
+      <h2>2. Network Layout</h2>
       <div class="diagram-box">
-        <svg viewBox="0 0 880 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Homelab Network Architecture Diagram">
+        <svg viewBox="0 0 880 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Homelab Network Layout Diagram">
           <rect width="880" height="300" fill="#161b22" rx="8"/>
           <!-- Upstream -->
           <rect x="25" y="110" width="145" height="75" rx="8" fill="#1f2630" stroke="#30363d" stroke-width="1.5"/>
@@ -55,7 +55,7 @@
           <!-- Proxmox Host -->
           <line x1="375" y1="147" x2="435" y2="147" stroke="#38bdf8" stroke-width="2"/>
           <rect x="435" y="25" width="420" height="250" rx="10" fill="#0d1117" stroke="#3fb950" stroke-width="1.5"/>
-          <text x="645" y="52" fill="#3fb950" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Proxmox VE Host: Lenovo ThinkCentre M920x (i7-8700T / 16GB)</text>
+          <text x="645" y="52" fill="#3fb950" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Proxmox VE - Lenovo M920x (i7-8700T / 16GB)</text>
 
           <!-- Guest 1 -->
           <rect x="455" y="72" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
@@ -67,17 +67,17 @@
           <rect x="655" y="72" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
           <text x="745" y="96" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Access &amp; Proxy</text>
           <text x="745" y="116" fill="#79c0ff" font-family="monospace" font-size="11" text-anchor="middle">Tailscale + Nginx Proxy</text>
-          <text x="745" y="135" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Zero-WAN-Port Mesh</text>
+          <text x="745" y="135" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">No Open Ports</text>
 
           <!-- Guest 3 -->
           <rect x="455" y="172" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
-          <text x="545" y="196" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Docker App Host</text>
+          <text x="545" y="196" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Docker Apps</text>
           <text x="545" y="216" fill="#79c0ff" font-family="monospace" font-size="11" text-anchor="middle">Portainer + Vaultwarden</text>
           <text x="545" y="235" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Open WebUI (Standby)</text>
 
           <!-- Guest 4 -->
           <rect x="655" y="172" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
-          <text x="745" y="196" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Game Server Node</text>
+          <text x="745" y="196" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Game Server</text>
           <text x="745" y="216" fill="#79c0ff" font-family="monospace" font-size="11" text-anchor="middle">Pelican Panel + Wings</text>
           <text x="745" y="235" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Tailscale-Only Access</text>
         </svg>
@@ -89,24 +89,24 @@
       <p>Click into any service below to see how it's set up and how I access it.</p>
       <div class="grid-3">
         <a class="card card-link" href="services/proxmox/">
-          <h3>Proxmox VE <span class="status-pill">HYPERVISOR</span></h3>
+          <h3>Proxmox VE <span class="status-pill">HOST</span></h3>
           <p>Lenovo ThinkCentre M920x running VMs and containers, locked down so only my desktop or Tailscale can reach it.</p>
         </a>
         <a class="card card-link" href="services/tailscale-nginx/">
           <h3>Tailscale &amp; Nginx <span class="status-pill">ACCESS</span></h3>
-          <p>WireGuard mesh VPN with zero open router ports, paired with Nginx Proxy Manager for clean HTTPS URLs.</p>
+          <p>Tailscale VPN with zero open router ports, paired with Nginx Proxy Manager for clean HTTPS URLs.</p>
         </a>
         <a class="card card-link" href="services/adguard-dns/">
           <h3>AdGuard Home DNS <span class="status-pill">DNS</span></h3>
-          <p>Network-wide DNS filtering and internal hostname resolution so I don't have to remember IPv4 addresses.</p>
+          <p>Network-wide ad/tracker blocking and internal DNS names so I don't have to remember IPv4 addresses.</p>
         </a>
         <a class="card card-link" href="services/portainer-vaultwarden/">
           <h3>Portainer &amp; Vaultwarden <span class="status-pill">DOCKER</span></h3>
-          <p>Docker container management, self-hosted password vault, and Open WebUI on standby for a local LLM.</p>
+          <p>Docker container management, self-hosted password manager, and Open WebUI on standby for a local LLM.</p>
         </a>
         <a class="card card-link" href="services/pelican-gaming/">
           <h3>Pelican Game Server <span class="status-pill">TAILSCALE-ONLY</span></h3>
-          <p>Self-hosted game server on Proxmox with zero open WAN ports. Even playing remotely requires Tailscale.</p>
+          <p>Self-hosted game server on Proxmox with no open router ports. Even playing remotely requires Tailscale.</p>
         </a>
       </div>
     </section>
@@ -125,11 +125,11 @@
           <tr>
             <td><strong><a href="services/proxmox/">Lenovo ThinkCentre M920x</a></strong></td>
             <td>Intel i7-8700T, 16GB RAM, Proxmox VE</td>
-            <td>Main hypervisor hosting all lab VMs and containers</td>
+            <td>Main server hosting all lab VMs and containers</td>
           </tr>
           <tr>
-            <td><strong><a href="services/tailscale-nginx/">Tailscale Mesh VPN</a></strong></td>
-            <td>WireGuard Overlay</td>
+            <td><strong><a href="services/tailscale-nginx/">Tailscale</a></strong></td>
+            <td>VPN</td>
             <td>Only remote way into Proxmox, internal services, and game servers</td>
           </tr>
           <tr>
@@ -170,7 +170,7 @@
         <div class="card">
           <h3>Pelican Game Server Access <span class="status-pill">ACTIVE</span></h3>
           <ul>
-            <li>Game server runs in isolated containers managed by Pelican on Proxmox.</li>
+            <li>Game server runs in containers managed by Pelican on Proxmox.</li>
             <li>No public IP or router port forwarding. Players connect over Tailscale to join and play.</li>
             <li>Keeps game traffic off the public internet while staying easy for friends to use.</li>
           </ul>
@@ -183,9 +183,9 @@
           </ul>
         </div>
         <div class="card">
-          <h3>Self-Hosted Credentials <span class="status-pill">HEALTHY</span></h3>
+          <h3>Password Manager <span class="status-pill">HEALTHY</span></h3>
           <ul>
-            <li>Vaultwarden keeps lab and service logins self-hosted and encrypted over HTTPS.</li>
+            <li>Vaultwarden keeps lab and service logins self-hosted over HTTPS.</li>
             <li>Services are split across separate VMs and Docker stacks so each piece stays tidy.</li>
           </ul>
         </div>
@@ -199,7 +199,7 @@
         <figure class="shot">
           <!-- Swap div with: <img src="images/proxmox.png" alt="Proxmox VE Node Summary" /> -->
           <div class="shot-placeholder">Drop images/proxmox.png here<br>(Proxmox Node &amp; VM Summary)</div>
-          <figcaption>Proxmox VE hypervisor summary showing CPU/RAM allocation and VMs.</figcaption>
+          <figcaption>Proxmox VE summary showing CPU/RAM usage and VMs.</figcaption>
         </figure>
         <figure class="shot">
           <!-- Swap div with: <img src="images/adguard.png" alt="AdGuard Home DNS Dashboard" /> -->
@@ -214,7 +214,7 @@
     </section>
 
     <footer>
-      <span>Christopher Shoemaker (Boise / Middleton, ID)</span>
+      <span>Chris Shoemaker (Boise / Middleton, ID)</span>
       <span>B.S. Computer Science (Cybersecurity), Boise State University</span>
     </footer>
   </div>

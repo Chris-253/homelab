@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AdGuard Home DNS | Christopher Shoemaker Homelab</title>
+  <title>AdGuard Home DNS | Chris Shoemaker Homelab</title>
   <link rel="stylesheet" href="../../assets/style.css" />
 </head>
 <body>
@@ -26,16 +26,16 @@
         <div class="card">
           <h3>DNS Filtering <span class="status-pill">RUNNING</span></h3>
           <ul>
-            <li>Blocks ads, trackers, and known malicious domains at the DNS level.</li>
-            <li>Gives me query logs so I can see what devices on the network are reaching out to.</li>
-            <li>Uses encrypted upstream DNS (DoH / DoT).</li>
+            <li>Blocks ads, trackers, and known bad domains at the DNS level.</li>
+            <li>Gives me query logs so I can see what devices on the network are looking up.</li>
+            <li>Uses encrypted upstream DNS.</li>
           </ul>
         </div>
         <div class="card">
           <h3>Internal DNS Names <span class="status-pill">ACTIVE</span></h3>
           <ul>
-            <li>Uses DNS rewrites to map clean hostnames to Nginx Proxy Manager.</li>
-            <li>Paired with Tailscale MagicDNS so those same names resolve when I'm remote.</li>
+            <li>Uses DNS rewrites to map clean names to Nginx Proxy Manager.</li>
+            <li>Paired with Tailscale MagicDNS so those same names work when I'm remote.</li>
             <li>Means I rarely have to look up internal IPv4 addresses.</li>
           </ul>
         </div>

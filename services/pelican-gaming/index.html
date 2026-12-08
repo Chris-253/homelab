@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pelican Game Server | Christopher Shoemaker Homelab</title>
+  <title>Pelican Game Server | Chris Shoemaker Homelab</title>
   <link rel="stylesheet" href="../../assets/style.css" />
 </head>
 <body>
@@ -21,25 +21,25 @@
     </header>
 
     <section>
-      <h2>1. Access &amp; Isolation</h2>
+      <h2>1. Access &amp; Setup</h2>
       <p>
-        I run a game server using <strong>Pelican</strong> on Proxmox. Instead of opening game ports or the web panel to the public internet, the entire setup stays off the WAN. If you aren't on my local desktop or connected to my Tailscale tailnet, you can't reach the panel or play on the server.
+        I run a game server using <strong>Pelican</strong> on Proxmox. Instead of opening game ports or the web panel to the public internet, everything stays off the WAN. If you aren't on my local desktop or connected to my Tailscale, you can't reach the panel or play on the server.
       </p>
       <div class="grid-2">
         <div class="card">
           <h3>Tailscale-Only Gameplay <span class="status-pill">LOCKED</span></h3>
           <ul>
             <li>No router port forwarding for game ports or the Pelican web panel.</li>
-            <li>Friends and remote clients have to be on the Tailscale tailnet to connect and play.</li>
+            <li>Friends and remote players have to be on my Tailscale to connect and play.</li>
             <li>Local access works directly from my desktop without exposing anything externally.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Containerized Game Nodes <span class="status-pill">ISOLATED</span></h3>
+          <h3>Containerized Game Nodes <span class="status-pill">RUNNING</span></h3>
           <ul>
-            <li>Pelican Wings manages isolated game server containers inside Proxmox.</li>
-            <li>Resource limits keep game workloads from stepping on DNS or proxy services.</li>
-            <li>Panel and node communication stays internal to the lab.</li>
+            <li>Pelican Wings runs the game server inside containers on Proxmox.</li>
+            <li>Resource limits keep the game server from starving DNS or proxy services.</li>
+            <li>Panel and node traffic stays internal to the lab.</li>
           </ul>
         </div>
       </div>
