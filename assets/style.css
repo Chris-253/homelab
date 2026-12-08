@@ -188,15 +188,15 @@ tr:last-child td { border-bottom: none; }
 
 .screenshot-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
 }
 
 .shot {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 0.75rem;
+  padding: 1rem;
 }
 
 .shot img {
@@ -204,6 +204,11 @@ tr:last-child td { border-bottom: none; }
   border-radius: 4px;
   border: 1px solid var(--border);
   display: block;
+  transition: border-color 0.15s ease;
+}
+
+.shot a:hover img {
+  border-color: var(--accent);
 }
 
 .shot-placeholder {
