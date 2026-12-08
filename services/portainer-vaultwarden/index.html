@@ -32,11 +32,11 @@
           </ul>
         </div>
         <div class="card">
-          <h3>Vaultwarden <span class="status-pill">ENCRYPTED</span></h3>
+          <h3>Vaultwarden &amp; Open WebUI <span class="status-pill">CONTAINERS</span></h3>
           <ul>
-            <li>Self-hosted Bitwarden-compatible password manager for lab and admin credentials.</li>
-            <li>Served exclusively over HTTPS behind Nginx Proxy Manager (required for WebCrypto).</li>
-            <li>Supports the mandatory 60-day administrative credential rotation policy.</li>
+            <li><strong>Vaultwarden</strong> (<code>vaultwarden/server:latest</code>) — Self-hosted Bitwarden-compatible password manager, served strictly over HTTPS behind Nginx Proxy Manager.</li>
+            <li><strong>Open WebUI</strong> (<code>ghcr.io/open-webui/open-webui:main</code>) — Local LLM web interface kept in standby (<code>exited - code 0</code>) until the dedicated LLM PC is brought back online.</li>
+            <li>Core stack also runs <code>adguardhome</code>, <code>nginx-proxy-manager</code>, and <code>portainer</code> on isolated Docker networks.</li>
           </ul>
         </div>
       </div>
