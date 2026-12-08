@@ -11,8 +11,8 @@
     <div class="breadcrumb"><a href="../../index.html">&larr; Back to Portfolio</a> / services / tailscale-nginx</div>
     <header>
       <div>
-        <h1>Tailscale Zero-Trust &amp; Nginx Proxy Manager</h1>
-        <p class="subtitle">Zero-WAN-port WireGuard overlay mesh paired with internal TLS reverse proxying</p>
+        <h1>Tailscale &amp; Nginx Proxy Manager</h1>
+        <p class="subtitle">WireGuard mesh remote access paired with an internal HTTPS reverse proxy</p>
       </div>
       <nav class="nav-links" aria-label="Service Navigation">
         <a href="../proxmox/">&larr; Proxmox</a>
@@ -21,54 +21,41 @@
     </header>
 
     <section>
-      <h2>1. Zero-Trust Perimeter Design</h2>
+      <h2>1. Why I Use Both Together</h2>
       <p>
-        Rather than exposing ports <code>80</code>, <code>443</code>, <code>22</code>, or <code>8006</code> on the residential WAN router, all remote administration and internal service access is brokered through an authenticated <strong>Tailscale</strong> WireGuard mesh. <strong>Nginx Proxy Manager</strong> provides centralized TLS termination and clean internal hostnames.
+        I don't open ports <code>80</code>, <code>443</code>, <code>22</code>, or <code>8006</code> on my router. Whenever I'm away from my desktop, <strong>Tailscale</strong> is the only way in. On the inside, <strong>Nginx Proxy Manager</strong> gives my services clean HTTPS names so I don't have to remember which IPv4 address and port belongs to which app.
       </p>
       <div class="grid-2">
         <div class="card">
-          <h3>Tailscale Overlay Mesh <span class="status-pill">ACTIVE</span></h3>
+          <h3>Tailscale Mesh <span class="status-pill">ACTIVE</span></h3>
           <ul>
-            <li>Encrypted peer-to-peer WireGuard tunnels between authorized devices.</li>
-            <li>Zero inbound firewall port forwards on the ISP gateway.</li>
-            <li>MagicDNS Global Nameservers pointed to AdGuard Home tailnet IP.</li>
+            <li>Encrypted WireGuard connections between my devices.</li>
+            <li>Zero inbound port forwards on the router.</li>
+            <li>MagicDNS pointed at AdGuard Home so internal names work remotely too.</li>
           </ul>
         </div>
         <div class="card">
           <h3>Nginx Proxy Manager <span class="status-pill">TLS</span></h3>
           <ul>
-            <li>Terminates HTTPS/TLS for internal management UIs.</li>
-            <li>Routes traffic by internal hostname (<code>*.home.arpa</code>) to container/VM backends.</li>
-            <li>Eliminates raw IP:Port memorization and unencrypted HTTP admin sessions.</li>
+            <li>Handles HTTPS/TLS for internal web panels.</li>
+            <li>Maps friendly hostnames to internal container/VM IPs and ports.</li>
+            <li>Saves me from having to memorize raw IPv4s.</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>2. Verification Commands</h2>
-      <pre><code># Verify Tailscale mesh peers and relay/direct status
+      <h2>2. Quick Status Commands</h2>
+      <pre><code># Check Tailscale mesh peers
 tailscale status
 
-# Inspect listening sockets to prevent port contention
+# Check listening web/proxy ports
 ss -tulpn | grep -E ':(80|443|81)\b'</code></pre>
     </section>
 
-    <section>
-      <h2>3. Operational SOP: Reverse Proxy Port Contention</h2>
-      <div class="card">
-        <h3>SOP-01: Resolving 502 Bad Gateway on Internal Upstreams</h3>
-        <p><strong>Issue:</strong> Nginx Proxy Manager returned <code>502 Bad Gateway</code> when forwarding internal host services.</p>
-        <ol>
-          <li>Audit host and container listening sockets with <code>ss -tulpn</code>.</li>
-          <li>Verify target service is not bound exclusively to <code>127.0.0.1</code> inside another network namespace.</li>
-          <li>Isolate Docker bridge subnets and update upstream proxy targets to reachable container bridge or VM LAN IPs.</li>
-        </ol>
-      </div>
-    </section>
-
     <footer>
-      <span>Service Module: Tailscale &amp; Nginx Proxy Manager</span>
+      <span>Service: Tailscale &amp; Nginx Proxy Manager</span>
       <a href="../../index.html">Return to Main Portfolio</a>
     </footer>
   </div>

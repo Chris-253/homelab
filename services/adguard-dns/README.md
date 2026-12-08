@@ -1,19 +1,13 @@
-# AdGuard Home DNS & Split-Horizon Filtering
+# AdGuard Home DNS
 
-Network-wide DNS sinkhole, encrypted upstream DNS forwarder, and internal split-horizon resolver.
+Network-wide DNS ad/tracker blocking and internal hostname resolution.
 
-## Capabilities
-- Blocks malware, phishing, and tracker domains at the DNS layer.
-- Encrypts upstream DNS lookups (DoH / DoT).
-- Resolves internal `*.home.arpa` hostnames for both LAN and remote Tailscale clients.
+## What It Does
+- Blocks ad, tracker, and malware domains across the network.
+- Uses encrypted upstream DNS (DoH / DoT).
+- Handles internal DNS rewrites (paired with Tailscale MagicDNS) so I can use names instead of memorizing IPv4 addresses.
 
-## Verification Commands
+## Quick Check
 ```bash
 dig @127.0.0.1 google.com +short
-dig @127.0.0.1 proxmox.home.arpa +short
 ```
-
-## SOP: Split-Horizon DNS Resolution
-1. Ensure AdGuard Home binds to the Tailscale interface IP.
-2. Set Tailscale MagicDNS Global Nameservers to the AdGuard Home tailnet IP.
-3. Add DNS rewrites in AdGuard Home mapping `*.home.arpa` to the Nginx Proxy Manager IP.

@@ -11,8 +11,8 @@
     <div class="breadcrumb"><a href="../../index.html">&larr; Back to Portfolio</a> / services / portainer-vaultwarden</div>
     <header>
       <div>
-        <h1>Portainer &amp; Vaultwarden Container Stack</h1>
-        <p class="subtitle">Docker Engine lifecycle management and self-hosted encrypted credential vault</p>
+        <h1>Portainer, Vaultwarden &amp; Docker Stack</h1>
+        <p class="subtitle">Docker container management, self-hosted password vault, and Open WebUI on standby</p>
       </div>
       <nav class="nav-links" aria-label="Service Navigation">
         <a href="../adguard-dns/">&larr; AdGuard DNS</a>
@@ -24,47 +24,33 @@
       <h2>1. Containerized Services</h2>
       <div class="grid-2">
         <div class="card">
-          <h3>Portainer CE <span class="status-pill">ORCHESTRATION</span></h3>
+          <h3>Portainer CE <span class="status-pill">RUNNING</span></h3>
           <ul>
-            <li>Centralized web UI for inspecting Docker containers, volumes, and bridge networks.</li>
-            <li>Enforces isolated Docker user-defined bridges for service segmentation.</li>
-            <li>Monitors container health states and restart policies.</li>
+            <li>Web UI for checking container status, logs, volumes, and stacks at a glance.</li>
+            <li>Manages the core Docker stack: <code>adguardhome</code>, <code>nginx-proxy-manager</code>, <code>portainer</code>, and <code>vaultwarden</code>.</li>
           </ul>
         </div>
         <div class="card">
           <h3>Vaultwarden &amp; Open WebUI <span class="status-pill">CONTAINERS</span></h3>
           <ul>
-            <li><strong>Vaultwarden</strong> (<code>vaultwarden/server:latest</code>) — Self-hosted Bitwarden-compatible password manager, served strictly over HTTPS behind Nginx Proxy Manager.</li>
-            <li><strong>Open WebUI</strong> (<code>ghcr.io/open-webui/open-webui:main</code>) — Local LLM web interface kept in standby (<code>exited - code 0</code>) until the dedicated LLM PC is brought back online.</li>
-            <li>Core stack also runs <code>adguardhome</code>, <code>nginx-proxy-manager</code>, and <code>portainer</code> on isolated Docker networks.</li>
+            <li><strong>Vaultwarden</strong> (<code>vaultwarden/server:latest</code>): Self-hosted Bitwarden-compatible password manager, served over HTTPS behind Nginx Proxy Manager.</li>
+            <li><strong>Open WebUI</strong> (<code>ghcr.io/open-webui/open-webui:main</code>): Local LLM web interface kept on standby (<code>exited - code 0</code>) until I get my dedicated LLM PC set back up.</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>2. Verification Commands</h2>
-      <pre><code># Verify healthy container status and port mappings
-docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+      <h2>2. Quick Status Commands</h2>
+      <pre><code># Check running and standby containers
+docker ps -a --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 
-# Inspect isolated Docker bridge networks
+# List Docker networks
 docker network ls</code></pre>
     </section>
 
-    <section>
-      <h2>3. Operational SOP: Credential &amp; Backup Hygiene</h2>
-      <div class="card">
-        <h3>SOP: Container Updates &amp; Vault Data Protection</h3>
-        <ol>
-          <li>Back up persistent Docker volumes (especially Vaultwarden's SQLite database and RSA keys) prior to image updates.</li>
-          <li>Pull updated images and recreate containers cleanly via Portainer stacks or Compose.</li>
-          <li>Verify TLS termination through Nginx Proxy Manager and confirm WebCrypto vault unlock over Tailscale.</li>
-        </ol>
-      </div>
-    </section>
-
     <footer>
-      <span>Service Module: Portainer &amp; Vaultwarden</span>
+      <span>Service: Portainer &amp; Vaultwarden</span>
       <a href="../../index.html">Return to Main Portfolio</a>
     </footer>
   </div>

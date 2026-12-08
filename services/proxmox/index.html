@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Proxmox VE Hypervisor | Christopher Shoemaker Homelab</title>
+  <title>Proxmox VE | Christopher Shoemaker Homelab</title>
   <link rel="stylesheet" href="../../assets/style.css" />
 </head>
 <body>
@@ -11,8 +11,8 @@
     <div class="breadcrumb"><a href="../../index.html">&larr; Back to Portfolio</a> / services / proxmox</div>
     <header>
       <div>
-        <h1>Proxmox VE Hypervisor &amp; Workload Isolation</h1>
-        <p class="subtitle">Bare-metal Type-1 hypervisor on Lenovo ThinkCentre M920x (Intel i7-8700T / 16GB RAM)</p>
+        <h1>Proxmox VE Hypervisor</h1>
+        <p class="subtitle">Bare-metal virtualization on a Lenovo ThinkCentre M920x (Intel i7-8700T / 16GB RAM)</p>
       </div>
       <nav class="nav-links" aria-label="Service Navigation">
         <a href="../../index.html">Home</a>
@@ -21,13 +21,13 @@
     </header>
 
     <section>
-      <h2>1. Architecture &amp; Role</h2>
+      <h2>1. Setup &amp; Access Rules</h2>
       <p>
-        Proxmox VE is the bare-metal hypervisor for the lab, keeping DNS, reverse proxying, Docker stacks, and the Pelican game server separated into their own VMs and containers on <code>vmbr0</code>.
+        Proxmox VE is the main hypervisor for the lab, keeping DNS, reverse proxying, Docker stacks, and the Pelican game server separated into their own VMs and containers on <code>vmbr0</code>.
       </p>
       <div class="grid-2">
         <div class="card">
-          <h3>Hardware Baseline <span class="status-pill">ONLINE</span></h3>
+          <h3>Hardware <span class="status-pill">ONLINE</span></h3>
           <ul>
             <li><strong>Host:</strong> Lenovo ThinkCentre M920x</li>
             <li><strong>CPU:</strong> Intel Core i7-8700T (6C / 12T)</li>
@@ -36,44 +36,30 @@
           </ul>
         </div>
         <div class="card">
-          <h3>How Proxmox Is Secured <span class="status-pill">ENFORCED</span></h3>
+          <h3>How Proxmox Is Secured <span class="status-pill">LOCKED</span></h3>
           <ul>
-            <li><strong>Desktop or Tailscale only:</strong> You can only reach Proxmox (<code>:8006</code> / SSH) or its services from my desktop or over Tailscale—otherwise there is no communication.</li>
-            <li>Zero port forwarding on the router; SSH key-only login with password auth disabled.</li>
-            <li>60-day credential rotation on hypervisor admin accounts.</li>
+            <li><strong>Desktop or Tailscale only:</strong> You can only reach Proxmox (<code>:8006</code> / SSH) or its services from my desktop or over Tailscale. Otherwise, there is no communication.</li>
+            <li>Zero port forwarding on the router.</li>
+            <li>Workloads stay separated across distinct VMs and containers.</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>2. Verification &amp; Health Checks</h2>
-      <pre><code># List running QEMU/KVM virtual machines and LXC containers
+      <h2>2. Quick Status Commands</h2>
+      <pre><code># List VMs and LXC containers
 qm list &amp;&amp; pct list
 
-# Check LVM thin-pool utilization
-lvs -a -o +seg_monitor
+# Check storage pool usage
+lvs -a
 
-# Verify virtual bridge and interface bindings
+# Check virtual bridge address
 ip -br addr show vmbr0</code></pre>
     </section>
 
-    <section>
-      <h2>3. Operational SOP: LVM Thin-Pool &amp; Disk Expansion</h2>
-      <div class="card">
-        <h3>SOP-03: Resolving Guest Read-Only Filesystem State</h3>
-        <p><strong>Trigger:</strong> Guest VM enters read-only state after database write-ahead logs exhaust allocated virtual disk space.</p>
-        <ol>
-          <li>Inspect Proxmox thin-pool and guest disk usage via <code>lvs</code> and <code>df -h</code> inside the guest.</li>
-          <li>Rotate or archive oversized logs under <code>/var/log</code> and enforce <code>logrotate</code> caps.</li>
-          <li>Resize the virtual disk in Proxmox (<code>qm resize &lt;vmid&gt; scsi0 +10G</code>).</li>
-          <li>Extend the guest LVM logical volume and ext4 filesystem online: <code>lvextend -r -l +100%FREE /dev/mapper/&lt;vg-lv&gt;</code>.</li>
-        </ol>
-      </div>
-    </section>
-
     <footer>
-      <span>Service Module: Proxmox VE</span>
+      <span>Service: Proxmox VE</span>
       <a href="../../index.html">Return to Main Portfolio</a>
     </footer>
   </div>

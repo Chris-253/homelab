@@ -3,35 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christopher Shoemaker | Infrastructure &amp; Security Lab Portfolio</title>
+  <title>Christopher Shoemaker | Homelab Portfolio</title>
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>Christopher Shoemaker — Infrastructure &amp; Security Lab</h1>
-        <p class="subtitle">Self-Hosted Proxmox Virtualization, Zero-Trust Remote Access &amp; Service Documentation</p>
+        <h1>Christopher Shoemaker: Homelab</h1>
+        <p class="subtitle">Self-hosted Proxmox virtualization, Tailscale-only remote access, and containerized services</p>
         <div class="badges">
           <span class="badge">Proxmox VE</span>
-          <span class="badge">Tailscale Zero-Trust</span>
-          <span class="badge">AdGuard DNS</span>
-          <span class="badge">Nginx Reverse Proxy</span>
+          <span class="badge">Tailscale</span>
+          <span class="badge">AdGuard Home</span>
+          <span class="badge">Nginx Proxy Manager</span>
+          <span class="badge">Portainer &amp; Vaultwarden</span>
           <span class="badge">Pelican Game Server</span>
         </div>
       </div>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#architecture">Architecture</a>
-        <a href="#services">Service Docs</a>
-        <a href="#controls">Security Controls</a>
-        <a href="#runbooks">SOPs &amp; Fixes</a>
+        <a href="#architecture">Topology</a>
+        <a href="#services">Services</a>
+        <a href="#access">How Access Works</a>
+        <a href="#screenshots">Screenshots</a>
       </nav>
     </header>
 
     <section id="overview">
-      <h2>1. Lab Purpose &amp; Design Principles</h2>
+      <h2>1. About This Lab</h2>
       <p>
-        I built this lab to practice systems administration, network segmentation, and locking down self-hosted services without exposing anything to the public internet. Access to Proxmox and every service on it is restricted strictly to my local desktop and authenticated Tailscale devices—if you aren't on one of those two, there is no communication with the host or its services.
+        This is my homelab running on a Lenovo ThinkCentre M920x. I built it to host the services I actually use day to day without opening anything up to the public internet. Everything stays tucked behind my local network and Tailscale, and I use Nginx Proxy Manager and AdGuard Home mostly so I don't have to memorize a pile of IPv4 addresses and port numbers.
       </p>
     </section>
 
@@ -49,22 +50,22 @@
           <line x1="170" y1="147" x2="225" y2="147" stroke="#38bdf8" stroke-width="2"/>
           <rect x="225" y="110" width="150" height="75" rx="8" fill="#1f2630" stroke="#38bdf8" stroke-width="1.5"/>
           <text x="300" y="142" fill="#38bdf8" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Local Lab Switch</text>
-          <text x="300" y="162" fill="#8b949e" font-family="monospace" font-size="11" text-anchor="middle">Segmented Wired LAN</text>
+          <text x="300" y="162" fill="#8b949e" font-family="monospace" font-size="11" text-anchor="middle">Wired LAN</text>
 
           <!-- Proxmox Host -->
           <line x1="375" y1="147" x2="435" y2="147" stroke="#38bdf8" stroke-width="2"/>
           <rect x="435" y="25" width="420" height="250" rx="10" fill="#0d1117" stroke="#3fb950" stroke-width="1.5"/>
-          <text x="645" y="52" fill="#3fb950" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Proxmox VE Hypervisor — Lenovo ThinkCentre M920x (i7-8700T / 16GB)</text>
+          <text x="645" y="52" fill="#3fb950" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Proxmox VE Host: Lenovo ThinkCentre M920x (i7-8700T / 16GB)</text>
 
           <!-- Guest 1 -->
           <rect x="455" y="72" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
-          <text x="545" y="96" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Network &amp; DNS Node</text>
-          <text x="545" y="116" fill="#79c0ff" font-family="monospace" font-size="11" text-anchor="middle">AdGuard Home DNS</text>
-          <text x="545" y="135" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Sinkhole + Upstream TLS</text>
+          <text x="545" y="96" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">DNS &amp; Filtering</text>
+          <text x="545" y="116" fill="#79c0ff" font-family="monospace" font-size="11" text-anchor="middle">AdGuard Home</text>
+          <text x="545" y="135" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Ad/Tracker Blocking</text>
 
           <!-- Guest 2 -->
           <rect x="655" y="72" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
-          <text x="745" y="96" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Access &amp; Proxy Node</text>
+          <text x="745" y="96" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Access &amp; Proxy</text>
           <text x="745" y="116" fill="#79c0ff" font-family="monospace" font-size="11" text-anchor="middle">Tailscale + Nginx Proxy</text>
           <text x="745" y="135" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Zero-WAN-Port Mesh</text>
 
@@ -72,7 +73,7 @@
           <rect x="455" y="172" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
           <text x="545" y="196" fill="#e6edf3" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Docker App Host</text>
           <text x="545" y="216" fill="#79c0ff" font-family="monospace" font-size="11" text-anchor="middle">Portainer + Vaultwarden</text>
-          <text x="545" y="235" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Isolated Container Stack</text>
+          <text x="545" y="235" fill="#8b949e" font-family="monospace" font-size="10" text-anchor="middle">Open WebUI (Standby)</text>
 
           <!-- Guest 4 -->
           <rect x="655" y="172" width="180" height="82" rx="6" fill="#1f2630" stroke="#30363d"/>
@@ -84,67 +85,67 @@
     </section>
 
     <section id="services">
-      <h2>3. Service Documentation &amp; Runbook Modules</h2>
-      <p>Select any service module below to view its architecture notes, configuration baseline, verification commands, and operational SOPs.</p>
+      <h2>3. Services Running</h2>
+      <p>Click into any service below to see how it's set up and how I access it.</p>
       <div class="grid-3">
         <a class="card card-link" href="services/proxmox/">
           <h3>Proxmox VE <span class="status-pill">HYPERVISOR</span></h3>
-          <p>Lenovo ThinkCentre M920x Type-1 hypervisor, virtual bridges, LVM thin-pool management, and VM/LXC isolation.</p>
+          <p>Lenovo ThinkCentre M920x running VMs and containers, locked down so only my desktop or Tailscale can reach it.</p>
         </a>
         <a class="card card-link" href="services/tailscale-nginx/">
-          <h3>Tailscale &amp; Nginx <span class="status-pill">ZERO-TRUST</span></h3>
-          <p>WireGuard overlay mesh VPN, zero open WAN ports, and internal TLS termination via Nginx Proxy Manager.</p>
+          <h3>Tailscale &amp; Nginx <span class="status-pill">ACCESS</span></h3>
+          <p>WireGuard mesh VPN with zero open router ports, paired with Nginx Proxy Manager for clean HTTPS URLs.</p>
         </a>
         <a class="card card-link" href="services/adguard-dns/">
-          <h3>AdGuard Home DNS <span class="status-pill">FILTERING</span></h3>
-          <p>Network-wide DNS sinkholing, encrypted upstream DoH/DoT resolvers, and split-horizon Tailscale MagicDNS.</p>
+          <h3>AdGuard Home DNS <span class="status-pill">DNS</span></h3>
+          <p>Network-wide DNS filtering and internal hostname resolution so I don't have to remember IPv4 addresses.</p>
         </a>
         <a class="card card-link" href="services/portainer-vaultwarden/">
-          <h3>Portainer &amp; Vaultwarden <span class="status-pill">CONTAINERS</span></h3>
-          <p>Docker Engine lifecycle management, isolated container bridge networks, and self-hosted encrypted credential vault.</p>
+          <h3>Portainer &amp; Vaultwarden <span class="status-pill">DOCKER</span></h3>
+          <p>Docker container management, self-hosted password vault, and Open WebUI on standby for a local LLM.</p>
         </a>
         <a class="card card-link" href="services/pelican-gaming/">
           <h3>Pelican Game Server <span class="status-pill">TAILSCALE-ONLY</span></h3>
-          <p>Self-hosted game server on Proxmox with zero open WAN ports—even remote gameplay requires Tailscale.</p>
+          <p>Self-hosted game server on Proxmox with zero open WAN ports. Even playing remotely requires Tailscale.</p>
         </a>
       </div>
     </section>
 
     <section id="inventory">
-      <h2>4. Asset &amp; Service Inventory</h2>
+      <h2>4. Hardware &amp; Service Breakdown</h2>
       <table>
         <thead>
           <tr>
             <th>Component / Service</th>
             <th>Platform</th>
-            <th>Security &amp; Operational Function</th>
+            <th>What It Does</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong><a href="services/proxmox/">Lenovo ThinkCentre M920x</a></strong></td>
             <td>Intel i7-8700T, 16GB RAM, Proxmox VE</td>
-            <td>Bare-metal Type-1 hypervisor isolating lab workloads via virtual bridges</td>
+            <td>Main hypervisor hosting all lab VMs and containers</td>
           </tr>
           <tr>
             <td><strong><a href="services/tailscale-nginx/">Tailscale Mesh VPN</a></strong></td>
-            <td>WireGuard-based Overlay</td>
-            <td>Zero-trust remote administration with zero open inbound WAN firewall ports</td>
+            <td>WireGuard Overlay</td>
+            <td>Only remote way into Proxmox, internal services, and game servers</td>
           </tr>
           <tr>
             <td><strong><a href="services/adguard-dns/">AdGuard Home</a></strong></td>
-            <td>Linux Container / Docker</td>
-            <td>Network-wide DNS sinkholing, malware/tracker domain blocking, query auditing</td>
+            <td>Docker Container</td>
+            <td>Network-wide ad/tracker blocking and internal DNS names</td>
           </tr>
           <tr>
             <td><strong><a href="services/tailscale-nginx/">Nginx Proxy Manager</a></strong></td>
             <td>Docker Container</td>
-            <td>Centralized reverse proxy enforcing HTTPS/TLS termination on internal services</td>
+            <td>Internal HTTPS reverse proxy so I can use names instead of raw IP:port</td>
           </tr>
           <tr>
             <td><strong><a href="services/portainer-vaultwarden/">Portainer &amp; Vaultwarden</a></strong></td>
             <td>Docker Engine</td>
-            <td>Container management and self-hosted encrypted credential vault (plus Open WebUI in standby for local LLM hosting)</td>
+            <td>Container management and self-hosted password manager (plus Open WebUI in standby for local LLM hosting)</td>
           </tr>
           <tr>
             <td><strong><a href="services/pelican-gaming/">Pelican Game Server</a></strong></td>
@@ -155,75 +156,55 @@
       </table>
     </section>
 
-    <section id="controls">
-      <h2>5. Implemented Security &amp; Hardening Controls</h2>
+    <section id="access">
+      <h2>5. How Everything Is Locked Down</h2>
       <div class="grid-2">
         <div class="card">
           <h3>Desktop or Tailscale Only <span class="status-pill">LOCKED</span></h3>
           <ul>
-            <li>The only paths into Proxmox and its services are my local desktop or an authenticated Tailscale node.</li>
-            <li>No port forwarding (80/443/22/8006/game ports) on the router—without Tailscale or desktop access, there is no communication at all.</li>
-            <li>Internal web UIs are routed behind Nginx Proxy Manager with TLS.</li>
+            <li>The only ways to reach Proxmox or its services are from my desktop or through Tailscale.</li>
+            <li>No port forwarding (80, 443, 22, 8006, or game ports) on the router. Without Tailscale or my desktop, there is no communication at all.</li>
+            <li>Internal web UIs sit behind Nginx Proxy Manager with HTTPS.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Identity &amp; Credential Hygiene <span class="status-pill">ENFORCED</span></h3>
-          <ul>
-            <li>Mandatory <strong>60-day credential rotation</strong> across hypervisor, SSH, and service admin accounts.</li>
-            <li>SSH key-based authentication enforced with password login disabled on Linux guests.</li>
-            <li>Least-privilege service separation across distinct VMs and Docker networks.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Pelican Game Server Isolation <span class="status-pill">ACTIVE</span></h3>
+          <h3>Pelican Game Server Access <span class="status-pill">ACTIVE</span></h3>
           <ul>
             <li>Game server runs in isolated containers managed by Pelican on Proxmox.</li>
-            <li>No public IP or router port forwarding—players must connect over Tailscale to join.</li>
-            <li>Keeps game traffic completely off the public WAN while staying simple for friends to access.</li>
+            <li>No public IP or router port forwarding. Players connect over Tailscale to join and play.</li>
+            <li>Keeps game traffic off the public internet while staying easy for friends to use.</li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <section id="runbooks">
-      <h2>6. Operational SOPs &amp; Troubleshooting Log</h2>
-      <div class="grid-2">
         <div class="card">
-          <h3>SOP-01: Reverse Proxy Port Contention</h3>
-          <p><strong>Issue:</strong> Nginx Proxy Manager returned <code>502 Bad Gateway</code> when forwarding internal host services.</p>
-          <p><strong>Resolution:</strong> Audited listening sockets with <code>ss -tulpn</code>, isolated Docker bridge subnets from host loopback bindings, and updated upstream proxy targets to container bridge IPs.</p>
+          <h3>Keeping Track of IPs <span class="status-pill">QUALITY OF LIFE</span></h3>
+          <ul>
+            <li>Everything in the lab runs smoothly, so day-to-day maintenance is mostly just remembering which IPv4 belongs to which service.</li>
+            <li>AdGuard Home rewrites and Nginx Proxy Manager proxy hosts map clean names to internal IPs so I don't have to memorize them.</li>
+          </ul>
         </div>
         <div class="card">
-          <h3>SOP-02: Split-Horizon DNS Resolution</h3>
-          <p><strong>Issue:</strong> Remote Tailscale clients failed to resolve internal <code>*.home.arpa</code> service hostnames.</p>
-          <p><strong>Resolution:</strong> Configured Tailscale MagicDNS Global Nameservers to point to the AdGuard Home tailnet IP with conditional DNS rewrites for internal reverse-proxy hosts.</p>
-        </div>
-        <div class="card">
-          <h3>SOP-03: LVM Thin-Pool &amp; Log Exhaustion</h3>
-          <p><strong>Issue:</strong> Guest VM entered read-only state after database write-ahead logs filled allocated virtual disk space.</p>
-          <p><strong>Resolution:</strong> Resized Proxmox virtual disk, extended guest LVM logical volume and ext4 filesystem online (<code>lvextend -r</code>), and implemented log rotation caps.</p>
-        </div>
-        <div class="card">
-          <h3>SOP-04: Pelican Game Server Access</h3>
-          <p><strong>Goal:</strong> Let friends play on the self-hosted game server without opening any ports on the home router.</p>
-          <p><strong>Setup:</strong> Keep Pelican Panel and game container ports bound internally, and require players to join the Tailscale tailnet so all game traffic rides over encrypted WireGuard tunnels.</p>
+          <h3>Self-Hosted Credentials <span class="status-pill">HEALTHY</span></h3>
+          <ul>
+            <li>Vaultwarden keeps lab and service logins self-hosted and encrypted over HTTPS.</li>
+            <li>Services are split across separate VMs and Docker stacks so each piece stays tidy.</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section id="screenshots">
-      <h2>7. Live Environment Verification</h2>
-      <p>Redacted operational views from the Proxmox node, AdGuard Home DNS dashboard, and Portainer container stack (<code>images/proxmox.png</code>, <code>images/adguard.png</code>, <code>images/portainer.png</code>).</p>
+      <h2>6. Screenshots</h2>
+      <p>Views from the Proxmox node, AdGuard Home dashboard, and Portainer container stack.</p>
       <div class="screenshot-grid">
         <figure class="shot">
           <!-- Swap div with: <img src="images/proxmox.png" alt="Proxmox VE Node Summary" /> -->
           <div class="shot-placeholder">Drop images/proxmox.png here<br>(Proxmox Node &amp; VM Summary)</div>
-          <figcaption>Proxmox VE hypervisor summary showing CPU/RAM allocation and isolated Linux VMs.</figcaption>
+          <figcaption>Proxmox VE hypervisor summary showing CPU/RAM allocation and VMs.</figcaption>
         </figure>
         <figure class="shot">
           <!-- Swap div with: <img src="images/adguard.png" alt="AdGuard Home DNS Dashboard" /> -->
           <div class="shot-placeholder">Drop images/adguard.png here<br>(AdGuard Home DNS Filtering)</div>
-          <figcaption>AdGuard Home DNS sinkhole query logs, blocked domains, and upstream DNS metrics.</figcaption>
+          <figcaption>AdGuard Home DNS query logs and blocked domains.</figcaption>
         </figure>
         <figure class="shot">
           <img src="images/portainer.png" alt="Portainer Container Stack" />
@@ -233,8 +214,8 @@
     </section>
 
     <footer>
-      <span>Christopher Shoemaker — Boise / Middleton, ID</span>
-      <span>B.S. Computer Science (Cybersecurity) • Boise State University</span>
+      <span>Christopher Shoemaker (Boise / Middleton, ID)</span>
+      <span>B.S. Computer Science (Cybersecurity), Boise State University</span>
     </footer>
   </div>
 </body>

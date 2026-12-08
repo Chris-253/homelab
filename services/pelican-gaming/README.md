@@ -7,7 +7,7 @@ Self-hosted game server managed with **Pelican** inside Proxmox.
 - The only way to manage the panel or play on the server remotely is through **Tailscale** (or locally from my desktop).
 - Without Tailscale or desktop access, there is no communication with the game server.
 
-## Quick Checks
+## Quick Commands
 ```bash
 tailscale status
 docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
