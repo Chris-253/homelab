@@ -183,10 +183,11 @@
           </ul>
         </div>
         <div class="card">
-          <h3>Password Manager <span class="status-pill">HEALTHY</span></h3>
+          <h3>Separate Password Vaults <span class="status-pill">HEALTHY</span></h3>
           <ul>
-            <li>Vaultwarden keeps lab and service logins self-hosted over HTTPS.</li>
-            <li>Services are split across separate VMs and Docker stacks so each piece stays tidy.</li>
+            <li>Vaultwarden only holds homelab-specific logins (Tailscale, AdGuard, Proxmox, and internal services).</li>
+            <li>Public websites and everyday accounts stay in a completely separate password manager.</li>
+            <li>If a third-party password manager ever gets breached, none of my homelab credentials are exposed with it.</li>
           </ul>
         </div>
       </div>
@@ -202,9 +203,8 @@
           <figcaption>Proxmox VE summary showing CPU/RAM usage and VMs.</figcaption>
         </figure>
         <figure class="shot">
-          <!-- Swap div with: <img src="images/adguard.png" alt="AdGuard Home DNS Dashboard" /> -->
-          <div class="shot-placeholder">Drop images/adguard.png here<br>(AdGuard Home DNS Filtering)</div>
-          <figcaption>AdGuard Home DNS query logs and blocked domains.</figcaption>
+          <img src="images/adguard.png" alt="AdGuard Home DNS Dashboard" />
+          <figcaption>AdGuard Home dashboard showing DNS query counts, filter blocks (27%), and internal client stats.</figcaption>
         </figure>
         <figure class="shot">
           <img src="images/portainer.png" alt="Portainer Container Stack" />

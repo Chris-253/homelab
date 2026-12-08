@@ -33,7 +33,7 @@
         <div class="card">
           <h3>Vaultwarden &amp; Open WebUI <span class="status-pill">CONTAINERS</span></h3>
           <ul>
-            <li><strong>Vaultwarden</strong> (<code>vaultwarden/server:latest</code>): Self-hosted Bitwarden-compatible password manager, served over HTTPS behind Nginx Proxy Manager.</li>
+            <li><strong>Vaultwarden</strong> (<code>vaultwarden/server:latest</code>): Self-hosted password manager strictly for homelab logins (Tailscale, AdGuard, Proxmox, etc.), served over HTTPS behind Nginx Proxy Manager. Public accounts stay in a separate password manager so a third-party breach never touches lab access.</li>
             <li><strong>Open WebUI</strong> (<code>ghcr.io/open-webui/open-webui:main</code>): Local LLM web interface kept on standby (<code>exited - code 0</code>) until I get my dedicated LLM PC set back up.</li>
           </ul>
         </div>
